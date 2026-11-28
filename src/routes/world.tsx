@@ -19,19 +19,21 @@ export const Route = createFileRoute("/world")({
       {
         name: "description",
         content:
-          "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Mia, Gloria, Bianca and Emily. For fans of games like Eternum.",
+          "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum.",
       },
       { property: "og:title", content: "Sweet Sin of Tuscany Game & Characters | Vows & Vices Studio" },
       {
         property: "og:description",
         content:
-          "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Mia, Gloria, Bianca and Emily. For fans of games like Eternum.",
+          "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum.",
       },
       { property: "og:url", content: "https://vowsandvicesstudio.com/world" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: `https://vowsandvicesstudio.com${socialCover.url}` },
       { name: "twitter:image", content: `https://vowsandvicesstudio.com${socialCover.url}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Sweet Sin of Tuscany Game & Characters | Vows & Vices Studio" },
+      { name: "twitter:description", content: "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum." },
     ],
     links: [{ rel: "canonical", href: "https://vowsandvicesstudio.com/world" }],
   }),
