@@ -13,7 +13,7 @@ import { z } from "zod";
 export const Route = createFileRoute("/studio")({
   head: () => ({
     meta: [
-      { title: "Vows & Vices Studio — Independent Visual Novels" },
+      { title: "Vows & Vices Studio — Indie Adult Visual Novel Developer" },
       {
         name: "description",
         content:
