@@ -17,7 +17,7 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) return { meta: [{ title: "Post not found" }] };
     const url = `${BASE}/blog/${params.slug}`;
     const plain = (post.body ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z0-9#]+;/gi, " ").replace(/\s+/g, " ").trim();
-        const desc = post.excerpt || (plain.length > 80 ? plain.slice(0, 155).replace(/\s+\S*$/, "") + "…" : `${post.title}. News from Sweet Sin of Tuscany, a free adult visual novel by Vows & Vices Studio.`);
+    const desc = post.excerpt || (plain.length > 80 ? plain.slice(0, 155).replace(/\s+\S*$/, "") + "…" : `${post.title}. News from Sweet Sin of Tuscany, a free adult visual novel by Vows & Vices Studio.`);
     return {
       meta: [
         { title: `${post.title} — Sweet Sin of Tuscany | Vows & Vices` },
