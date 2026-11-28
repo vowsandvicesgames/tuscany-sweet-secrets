@@ -49,19 +49,19 @@ export const Route = createFileRoute("/")({
   loader: () => listPublishedPosts(),
   head: () => ({
     meta: [
-      { title: "Sweet Sin of Tuscany — Adult Romance Visual Novel by Vows & Vices" },
+      { title: "Sweet Sin of Tuscany — Free Adult Romance Visual Novel by Vows & Vices" },
       {
         name: "description",
         content:
           "Play Sweet Sin of Tuscany, a free adult romance visual novel by Vows & Vices Studio. Meet Sofia, Emily, Gloria, Mia, Bianca and Paola, for fans of games like Eternum and Being a DIK.",
       },
-      { property: "og:title", content: "Sweet Sin of Tuscany — Adult Romance Visual Novel by Vows & Vices" },
+      { property: "og:title", content: "Sweet Sin of Tuscany — Free Adult Romance Visual Novel by Vows & Vices" },
       {
         property: "og:description",
         content:
           "Play Sweet Sin of Tuscany, a free adult romance visual novel by Vows & Vices Studio. Meet Sofia, Emily, Gloria, Mia, Bianca and Paola,for fans of games like Eternum and Being a DIK.",
       },
-      { name: "twitter:title", content: "Sweet Sin of Tuscany — Adult Romance Visual Novel by Vows & Vices" },
+      { name: "twitter:title", content: "Sweet Sin of Tuscany — Free Adult Romance Visual Novel by Vows & Vices" },
       {
         name: "twitter:description",
         content:
