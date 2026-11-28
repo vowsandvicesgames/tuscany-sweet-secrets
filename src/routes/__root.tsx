@@ -33,15 +33,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sweet Sin of Tuscany — A 18+ Visual Novel by Vows & Vices" },
+      { title: "Sweet Sin of Tuscany — An 18+ Visual Novel by Vows & Vices" },
       { name: "description", content: "A story of forbidden love, family secrets, and consequences in the Tuscan hills. From Vows & Vices Studio." },
       { name: "author", content: "Vows & Vices Studio" },
       { name: "google-site-verification", content: "4AKRtAjT0F-XOCyKnSqCatEywR0TrF0rYQ4c6UPU-Bk" },
-      { property: "og:title", content: "Sweet Sin of Tuscany — A 18+ Visual Novel by Vows & Vices" },
+      { property: "og:title", content: "Sweet Sin of Tuscany — An 18+ Visual Novel by Vows & Vices" },
       { property: "og:description", content: "A story of forbidden love, family secrets, and consequences in the Tuscan hills. From Vows & Vices Studio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sweet Sin of Tuscany — A 18+ Visual Novel by Vows & Vices" },
+      { name: "twitter:title", content: "Sweet Sin of Tuscany — An 18+ Visual Novel by Vows & Vices" },
       { name: "twitter:description", content: "A story of forbidden love, family secrets, and consequences in the Tuscan hills. From Vows & Vices Studio." },
     ],
     links: [
