@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const desc = post.excerpt || (plain ? plain.slice(0, 155).replace(/\s+\S*$/, "") + "…" : post.title);
     return {
       meta: [
-        { { title: `${post.title} — Sweet Sin of Tuscany | Vows & Vices` },
+        { title: `${post.title} — Sweet Sin of Tuscany | Vows & Vices` },
         { name: "description", content: desc },
         { property: "og:title", content: post.title },
         { property: "og:description", content: desc },
