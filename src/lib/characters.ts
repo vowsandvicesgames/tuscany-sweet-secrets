@@ -141,7 +141,7 @@ export const characters: {
     slug: "sofia",
     role: "Headmistress",
     seoDescription: "Sofia, the strict yet caring headmistress of Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her story from Luca's perspective.",
-    alt: "Sofia - Sweet Sin of Tuscany character",
+    alt: "Sofia, the red-haired headmistress in Sweet Sin of Tuscany",
     description: sofiaDescription,
   },
   {
@@ -150,7 +150,7 @@ export const characters: {
     slug: "emily",
     role: "Childhood best friend",
     seoDescription: "Emily, Luca's fearless childhood best friend in Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her backstory.",
-    alt: "Emily - Sweet Sin of Tuscany character",
+    alt: "Emily, the black-haired best friend and medical student in Sweet Sin of Tuscany",
     description: emilyDescription,
   },
   {
@@ -159,20 +159,23 @@ export const characters: {
     slug: "gloria",
     role: "Dancer",
     seoDescription: 'Gloria, the smiling dancer who made Luca her partner, in Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her backstory.',
-    alt: "Gloria - Sweet Sin of Tuscany character",
+    alt: "Gloria, the dancer in Sweet Sin of Tuscany",
     description: gloriaDescription,
   },
   { img: characterMia, name: "Mia",
     slug: "mia",
     role: "The quiet one",
-    seoDescription: 'Mia, the shy girl who only spoke to Luca, in Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her backstory.', alt: "Mia - Sweet Sin of Tuscany character", description: miaDescription },
+    seoDescription: 'Mia, the shy girl who only spoke to Luca, in Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her backstory.', 
+    alt: "Mia, the shy girl with dark purple-blue hair in Sweet Sin of Tuscany",
+    description: miaDescription 
+  },
   {
     img: characterBianca,
     name: "Bianca",
     slug: "bianca",
     role: "Fitness instructor",
     seoDescription: "Bianca, the fiery fitness instructor and Luca's old gym partner, in Sweet Sin of Tuscany, a romantic 18+ visual novel.",
-    alt: "Bianca - Sweet Sin of Tuscany character",
+    alt: "Bianca, the white-haired Muay Thai fighter in Sweet Sin of Tuscany",
     description: biancaDescription,
   },
   {
@@ -181,7 +184,7 @@ export const characters: {
     slug: "paola",
     role: "Older childhood friend",
     seoDescription: "Paola, Luca's inseparable older childhood friend from the estate, in Sweet Sin of Tuscany, a romantic 18+ visual novel. Read her story.",
-    alt: "Paola - Sweet Sin of Tuscany character",
+    alt: "Paola, the oldest friend who runs the family estate in Sweet Sin of Tuscany",
     description: paolaDescription,
   },
   {
@@ -191,7 +194,7 @@ export const characters: {
     role: "Protagonist",
     isProtagonist: true,
     seoDescription: 'Luca, the protagonist of Sweet Sin of Tuscany, a romantic 18+ visual novel set in the Tuscan hills.',
-    alt: "Luca - Sweet Sin of Tuscany character",
+    alt: "Luca, the ex-soldier protagonist of Sweet Sin of Tuscany",
     description: lucaDescription,
   },
 ];
