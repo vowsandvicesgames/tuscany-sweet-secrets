@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ITCH_URL, PATREON_URL } from "@/lib/links";
-import { trackPatreonClick } from "@/lib/analytics";
+import { trackPatreonClick, trackItchClick } from "@/lib/analytics";
 import sweetSinLogo from "@/assets/sweet-sin-logo.png";
 import coverBeach from "@/assets/cover-beach-1.webp";
 import tuscanHills from "@/assets/a08.webp";
@@ -135,7 +135,8 @@ function GamesPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center px-8 py-3 font-display tracking-[0.2em] uppercase text-xs sm:text-sm text-foreground bg-romance rounded-sm shadow-[0_0_60px_oklch(0.52_0.20_18/0.35)] hover:shadow-[0_0_80px_oklch(0.52_0.20_18/0.6)] transition-all duration-500 border border-crimson/40"
           >
-            Play in Browser or Download
+            onClick={() => trackItchClick(window.location.pathname)}
+            Play Free in Browser or Download
           </a>
         </div>
         <div className="mt-6 flex justify-center">
