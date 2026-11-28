@@ -47,7 +47,7 @@ export const Route = createFileRoute("/world")({
           sameAs: ["https://vowsandvices.itch.io/sweet-sin-of-tuscany"],
           genre: ["Visual novel", "Romance"],
           contentRating: "Mature 18+",
-          gamePlatform: ["PC", "Mac", "Web browser"],
+          gamePlatform: ["PC", "Mac", "Web browser", "Android"],
           isAccessibleForFree: true,
           publisher: { "@type": "Organization", name: "Vows & Vices Studio", url: "https://vowsandvicesstudio.com" },
           description: "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum.",
