@@ -5,8 +5,8 @@ import { listPublishedPosts } from "@/lib/blog.functions";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 
 const URL = "https://vowsandvicesstudio.com/blog";
-const TITLE = "Blog — Vows & Vices Studio";
-const DESCRIPTION = "Dev logs, guides, and stories from Vows & Vices Studio.";
+const TITLE = "Sweet Sin of Tuscany Dev Logs & News — Vows & Vices Blog";
+const DESCRIPTION = "Dev logs, previews, polls and news about Sweet Sin of Tuscany, a free adult visual novel by Vows & Vices Studio.";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => listPublishedPosts(),
