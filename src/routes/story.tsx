@@ -94,8 +94,22 @@ function StoryPage() {
           <div className="max-w-3xl mx-auto mt-16 text-center">
             <p className="font-serif-italic text-2xl text-rose-glow">Your week in Tuscany starts now.</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <a href={ITCH_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackItchClick(window.location.pathname)} className="inline-flex items-center justify-center px-8 py-4 font-display tracking-[0.2em] uppercase text-sm text-foreground bg-romance rounded-sm border border-crimson/40 shadow-[0_0_60px_oklch(0.52_0.20_18/0.35)] hover:shadow-[0_0_80px_oklch(0.52_0.20_18/0.6)] transition-all duration-500">Play Free in Browser or Download</a>
-              <a href={PATREON_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackPatreonClick(window.location.pathname)} className="inline-flex items-center justify-center px-6 py-4 font-display tracking-[0.2em] uppercase text-sm text-rose-glow border border-crimson/40 hover:bg-romance/40 transition-all rounded-sm">Support on Patreon</a>
+              <a href={ITCH_URL} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                onClick={() => trackItchClick(window.location.pathname)} 
+                className="inline-flex items-center justify-center px-8 py-4 font-display tracking-[0.2em] uppercase text-sm text-foreground bg-romance rounded-sm border border-crimson/40 shadow-[0_0_60px_oklch(0.52_0.20_18/0.35)] hover:shadow-[0_0_80px_oklch(0.52_0.20_18/0.6)] transition-all duration-500"
+                >
+                Play Free in Browser or Download
+              </a>
+              <a href={PATREON_URL} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                onClick={() => trackPatreonClick(window.location.pathname)} 
+                className="inline-flex items-center justify-center px-6 py-4 font-display tracking-[0.2em] uppercase text-sm text-rose-glow border border-crimson/40 hover:bg-romance/40 transition-all rounded-sm"
+                >
+                Support on Patreon
+              </a>
             </div>
          </div>
         </article>
