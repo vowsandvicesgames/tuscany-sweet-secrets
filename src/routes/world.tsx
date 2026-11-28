@@ -36,6 +36,33 @@ export const Route = createFileRoute("/world")({
       { name: "twitter:description", content: "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum." },
     ],
     links: [{ rel: "canonical", href: "https://vowsandvicesstudio.com/world" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "VideoGame",
+          name: "Sweet Sin of Tuscany",
+          url: "https://vowsandvicesstudio.com/world",
+          sameAs: ["https://vowsandvices.itch.io/sweet-sin-of-tuscany"],
+          genre: ["Visual novel", "Romance"],
+          contentRating: "Mature 18+",
+          gamePlatform: ["PC", "Mac", "Web browser"],
+          isAccessibleForFree: true,
+          publisher: { "@type": "Organization", name: "Vows & Vices Studio", url: "https://vowsandvicesstudio.com" },
+          description: "Sweet Sin of Tuscany by Vows & Vices: story and heroines Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of games like Eternum.",
+          character: [
+            { "@type": "Person", name: "Sofia", url: "https://vowsandvicesstudio.com/characters/sofia" },
+            { "@type": "Person", name: "Emily", url: "https://vowsandvicesstudio.com/characters/emily" },
+            { "@type": "Person", name: "Gloria", url: "https://vowsandvicesstudio.com/characters/gloria" },
+            { "@type": "Person", name: "Mia", url: "https://vowsandvicesstudio.com/characters/mia" },
+            { "@type": "Person", name: "Bianca", url: "https://vowsandvicesstudio.com/characters/bianca" },
+            { "@type": "Person", name: "Paola", url: "https://vowsandvicesstudio.com/characters/paola" },
+            { "@type": "Person", name: "Luca", url: "https://vowsandvicesstudio.com/characters/luca" },
+          ],
+        }),
+      },
+    ],
   }),
   component: GamesPage,
 });
