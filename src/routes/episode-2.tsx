@@ -33,7 +33,7 @@ export const galleryImages: { src: string; alt: string; width: number; height: n
 
 const URL = "https://vowsandvicesstudio.com/episode-2";
 const HERO_URL = new globalThis.URL(heroAsset.url, URL).href;
-const TITLE = "Episode 2 — Coming in December | Sweet Sin of Tuscany";
+const TITLE = "Sweet Sin of Tuscany Episode 2 — Release December 2026";
 const DESC =
   "Episode 2 of Sweet Sin of Tuscany is coming in December. 11 new scenes, 1,000+ new renders and 8 animations. Follow the progress and be the first to know.";
 const emailSchema = z.string().trim().email({ message: "Please enter a valid email address" }).max(255);
