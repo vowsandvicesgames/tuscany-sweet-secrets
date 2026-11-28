@@ -53,19 +53,19 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Play Sweet Sin of Tuscany, a free Adult romance visual novel by Vows & Vices Studio. Meet Sofia, Mia, Gloria, Bianca and Emily — for fans of games like Eternum and Being a DIK.",
+          "Play Sweet Sin of Tuscany, a free adult romance visual novel by Vows & Vices Studio. Meet Sofia, Emily, Gloria, Mia, Bianca and Paola, for fans of games like Eternum and Being a DIK.",
       },
       { property: "og:title", content: "Sweet Sin of Tuscany — Adult Romance Visual Novel by Vows & Vices" },
       {
         property: "og:description",
         content:
-          "Play Sweet Sin of Tuscany, a free Adult romance visual novel by Vows & Vices Studio. Meet Sofia, Mia, Gloria, Bianca and Emily — for fans of games like Eternum and Being a DIK.",
+          "Play Sweet Sin of Tuscany, a free adult romance visual novel by Vows & Vices Studio. Meet Sofia, Emily, Gloria, Mia, Bianca and Paola,for fans of games like Eternum and Being a DIK.",
       },
       { name: "twitter:title", content: "Sweet Sin of Tuscany — Adult Romance Visual Novel by Vows & Vices" },
       {
         name: "twitter:description",
         content:
-          "Play Sweet Sin of Tuscany, a free Adult romance visual novel by Vows & Vices Studio. Meet Sofia, Mia, Gloria, Bianca and Emily — for fans of games like Eternum and Being a DIK.",
+          "Play Sweet Sin of Tuscany, a free adult romance visual novel by Vows & Vices Studio. Meet Sofia, Emily, Gloria, Mia, Bianca and Paola, for fans of games like Eternum and Being a DIK.",
       },
       { property: "og:image", content: `https://vowsandvicesstudio.com${socialCover.url}` },
       { name: "twitter:image", content: `https://vowsandvicesstudio.com${socialCover.url}` },
