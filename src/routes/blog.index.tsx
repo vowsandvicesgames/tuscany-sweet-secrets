@@ -55,7 +55,7 @@ function BlogIndex() {
               {p.cover_image_url && (
                 <img
                   src={p.thumbnail_url ?? p.cover_image_url}
-                  alt=""
+                  alt={p.title}
                   loading="lazy"
                   decoding="async"
                   width={800}
