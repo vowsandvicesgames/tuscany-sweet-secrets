@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const desc = post.excerpt || (plain ? plain.slice(0, 155).replace(/\s+\S*$/, "") + "…" : post.title);
     return {
       meta: [
-        { title: `${post.title} — Vows & Vices` },
+        { { title: `${post.title} — Sweet Sin of Tuscany | Vows & Vices` },
         { name: "description", content: desc },
         { property: "og:title", content: post.title },
         { property: "og:description", content: desc },
@@ -100,7 +100,7 @@ function PostPage() {
         {post.cover_image_url && (
           <img
             src={post.cover_image_url}
-            alt=""
+            alt={post.title}
             loading="lazy"
             decoding="async"
             className="max-w-3xl mx-auto mt-12 w-full rounded-sm border border-crimson/30"
