@@ -9,13 +9,13 @@ export const Route = createFileRoute("/faq")({
   component: FaqPage,
   head: () => ({
     meta: [
-      { title: "About the Game & FAQ — Sweet Sin of Tuscany | Vows & Vices" },
+      { title: "Sweet Sin of Tuscany FAQ — Free 18+ Visual Novel, Platforms & Episodes" },
       {
         name: "description",
         content:
           "Everything about Sweet Sin of Tuscany: is it free, which platforms it runs on, what the 18+ visual novel contains, how episodes are released, and how to support development.",
       },
-      { property: "og:title", content: "About the Game & FAQ — Sweet Sin of Tuscany" },
+      { property: "og:title", content: "Sweet Sin of Tuscany FAQ — Free 18+ Visual Novel" },
       {
         property: "og:description",
         content:
