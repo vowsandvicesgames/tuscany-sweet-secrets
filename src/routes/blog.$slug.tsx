@@ -16,7 +16,8 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = loaderData?.post;
     if (!post) return { meta: [{ title: "Post not found" }] };
     const url = `${BASE}/blog/${params.slug}`;
-    const desc = post.excerpt ?? post.title;
+    const plain = (post.body ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z0-9#]+;/gi, " ").replace(/\s+/g, " ").trim();
+    const desc = post.excerpt || (plain ? plain.slice(0, 155).replace(/\s+\S*$/, "") + "…" : post.title);
     return {
       meta: [
         { title: `${post.title} — Vows & Vices` },
