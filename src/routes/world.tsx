@@ -144,6 +144,7 @@ function GamesPage() {
           <div className="w-full min-w-0 max-w-[574px] rounded-2xl border-[3px] border-neon-pink p-1 shadow-[0_0_34px_oklch(0.716_0.189_356/0.6)]">
             <iframe
               frameBorder="0"
+              loading="lazy"
               className="block w-full rounded-xl"
               src="https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=330308"
               width="560"
