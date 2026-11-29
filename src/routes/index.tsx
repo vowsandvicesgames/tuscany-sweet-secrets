@@ -385,6 +385,7 @@ function Index() {
           <iframe
             frameBorder="0"
             className="block w-full rounded-xl"
+            loading="lazy"
             src="https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=330308"
             width="560"
             height="175"
