@@ -138,8 +138,18 @@ function ItchEmbed() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <ItchEmbed />
+    return (
+      <iframe
+        ref={ref}
+        frameBorder="0"
+        className="block w-full rounded-xl"
+        loading="lazy"
+        src={src}
+        width="560"
+        height="175"
+      >
+        <a href="https://vowsandvices.itch.io/sweet-sin-of-tuscany">Sweet Sin of Tuscany by Vows and Vices</a>
+      </iframe>
   );
 }
 
@@ -172,16 +182,7 @@ function GamesPage() {
         </div>
         <div className="mt-6 flex justify-center">
           <div className="w-full min-w-0 max-w-[574px] rounded-2xl border-[3px] border-neon-pink p-1 shadow-[0_0_34px_oklch(0.716_0.189_356/0.6)]">
-            <iframe
-              frameBorder="0"
-              loading="lazy"
-              className="block w-full rounded-xl"
-              src="https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=330308"
-              width="560"
-              height="175"
-            >
-              <a href="https://vowsandvices.itch.io/sweet-sin-of-tuscany">Sweet Sin of Tuscany by Vows and Vices</a>
-            </iframe>
+            <ItchEmbed />
           </div>
         </div>
       </section>
