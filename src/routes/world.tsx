@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -113,6 +113,36 @@ function CharacterCard({ character: c }: { character: Character }) {
     </figure>
   );
 }
+
+const ITCH_EMBED_SRC =
+  "https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=330308";
+
+function ItchEmbed() {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [src, setSrc] = useState<string | undefined>();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSrc(ITCH_EMBED_SRC);
+        observer.disconnect();
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ItchEmbed />
+  );
+}
+
 
 function GamesPage() {
   return (
