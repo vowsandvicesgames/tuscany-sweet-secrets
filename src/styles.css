@@ -30,6 +30,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-rose-glow: var(--rose-glow);
+  --color-neon-pink: var(--neon-pink);
   --color-crimson: var(--crimson);
   --color-burgundy: var(--burgundy);
   --color-ink: var(--ink);
@@ -60,6 +61,7 @@
   --burgundy: oklch(0.28 0.10 15);              /* deep burgundy */
   --crimson: oklch(0.52 0.20 18);               /* crimson red */
   --rose-glow: oklch(0.82 0.08 20);             /* rose-pink highlight */
+  --neon-pink: oklch(0.716 0.189 356);          /* hot pink accent */
 
   --discord: #7289DA;
   --discord-hover: #7289DA;

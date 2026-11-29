@@ -381,11 +381,11 @@ function Index() {
         className="relative z-10 w-full flex justify-center px-6 py-5"
         onClick={() => trackItchClick(window.location.pathname)}
       >
-        <div className="inline-block rounded-2xl border-2 border-rose-glow/70 p-1 shadow-[0_0_28px_oklch(0.82_0.08_20/0.35)]">
+        <div className="inline-block rounded-2xl border-[3px] border-neon-pink p-1 shadow-[0_0_34px_oklch(0.716_0.189_356/0.6)]">
           <iframe
             frameBorder="0"
             className="block rounded-xl"
-            src="https://itch.io/embed/4640956?border_width=1&amp;bg_color=330308&amp;fg_color=F4B0AF&amp;link_color=C1133A&amp;border_color=F4B0AF"
+            src="https://itch.io/embed/4640956?border_width=0&amp;bg_color=330308&amp;fg_color=F4B0AF&amp;link_color=C1133A&amp;border_color=F4B0AF"
             width="560"
             height="175"
           >
