@@ -27,7 +27,7 @@ export function SiteFooter() {
           <a href="https://x.com/VowsandVice" target="_blank" rel="noopener noreferrer" onClick={() => trackTwitterClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">X / Twitter ↗</a>
           <a href={VNDB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-rose-glow transition-colors">VNDB ↗</a>
         </nav>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap items-start gap-3 self-start">
           <a
             href={DISCORD_URL}
             target="_blank"
