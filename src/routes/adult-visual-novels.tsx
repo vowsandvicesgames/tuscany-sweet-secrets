@@ -13,9 +13,9 @@ import shot2 from "@/assets/cover-sofia-swing.webp";
 import shot3 from "@/assets/cover-beach-1.webp";
 
 const URL = "https://vowsandvicesstudio.com/adult-visual-novels";
-const TITLE = "Free Adult Visual Novel (18+) with Choices — Sweet Sin of Tuscany";
+const TITLE = "Free 3D Adult Visual Novel (18+) — Harem Romance, Play in Browser | Sweet Sin of Tuscany";
 const DESC =
-  "Looking for a story-driven 18+ adult visual novel with real choices? Sweet Sin of Tuscany: forbidden love, family secrets, multiple love interests. Episode 1 is free.";
+  "Free 18+ 3D adult visual novel with real choices and a harem of love interests. Play in your browser, on Android, Windows, Mac or Linux. Episode 1 is free.";
 
 export const Route = createFileRoute("/adult-visual-novels")({
   component: Page,
@@ -52,8 +52,8 @@ const facts = [
   ["Genre", "Adult visual novel, 18+"],
   ["Gameplay", "Story choices, multiple love interests"],
   ["Price", "Episode 1 free"],
-  ["Platforms", "Windows, macOS, Linux, Android"],
-  ["Language", "English"],
+  ["Platforms", "Browser, Android, Windows, macOS, Linux"],
+  ["Language", "English, German, French, Italian, Spanish (Latin America), Portuguese (Brazil), Polish, Russian, Turkish, Indonesian, Vietnamese, Thai, Japanese, Korean, Chinese (Simplified & Traditional)"],
 ];
 
 function PlayButton() {
@@ -83,7 +83,7 @@ function Page() {
             Sweet Sin of Tuscany <span className="font-serif-italic text-crimson">— A Free Adult Visual Novel with Choices</span>
           </h1>
           <p className="mt-6 font-serif text-lg sm:text-xl text-foreground/80 text-balance">
-            Play Episode 1 free on Windows, macOS, Linux or Android. Sweet Sin of Tuscany is an ongoing 18+ romance visual novel about forbidden love, family secrets and choices that shape your relationships. Follow development and previews of Episode 2.
+            Play Episode 1 free in your browser, on Android, Windows, macOS or Linux. Sweet Sin of Tuscany is an ongoing 3D 18+ harem romance visual novel about forbidden love, family secrets and choices that shape your relationships. Follow development and previews of Episode 2.
           </p>
           <div className="mt-8"><PlayButton /></div>
         </div>
@@ -144,7 +144,7 @@ function Page() {
       <section className="px-6 py-16 max-w-3xl mx-auto font-serif text-foreground/80 space-y-4">
         <div className="ornament-divider mb-10 text-xs tracking-[0.4em] uppercase">Quick answers</div>
         <p><strong className="text-rose-glow">Is it free?</strong> Yes, Episode 1 is free to download on itch.io.</p>
-        <p><strong className="text-rose-glow">Which platforms?</strong> Windows, macOS, Linux and Android.</p>
+        <p><strong className="text-rose-glow">Which platforms?</strong> Browser (no download), Android, Windows, macOS and Linux.</p>
         <p><strong className="text-rose-glow">Is it for adults?</strong> Yes, the game is 18+ only.</p>
         <p>More answers on the <Link to="/faq" className="text-crimson underline">FAQ page</Link>.</p>
       </section>
