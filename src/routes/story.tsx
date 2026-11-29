@@ -9,16 +9,17 @@ import { trackItchClick, trackPatreonClick } from "@/lib/analytics";
 export const Route = createFileRoute("/story")({
   head: () => ({
     meta: [
-      { title: "Sweet Sin of Tuscany Story — Forbidden Romance & Choices (18+)" },
+      { title: "Sweet Sin of Tuscany Story — Forbidden Love & a Buried Secret" },
       {
         name: "description",
         content:
-          "A former soldier returns to a Tuscan villa after five years of exile. Forbidden love, a buried family secret, and choices that shape every relationship. Episode 1 free.",
+          "You play Luca, a former soldier back in a Tuscan villa after five years of exile. Childhood loves, one roof, and a family secret coming to light. Episode 1 free.",
       },
-      { property: "og:title", content: "Sweet Sin of Tuscany Story — Forbidden Romance & Choices (18+)" },
+      { property: "og:title", content: "Sweet Sin of Tuscany Story — Forbidden Love & a Buried Secret" },
       {
         property: "og:description",
-        content: "A former soldier returns to a Tuscan villa. Forbidden love, a buried family secret, and choices that shape every relationship.",
+        content:
+          "You play Luca, a former soldier back in a Tuscan villa after five years of exile. Childhood loves, one roof, and a family secret coming to light.",
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -47,6 +48,10 @@ function StoryPage() {
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-rose-glow/70">Episode 1 — Arrival</p>
           <h1 className="font-display text-5xl sm:text-7xl text-rose-glow mt-6 glow-text">The Story</h1>
+          <p className="mx-auto mt-6 max-w-2xl font-serif text-base leading-relaxed text-foreground/80 sm:text-lg">
+            You play Luca, a former soldier back in a Tuscan villa after five years of exile. The women he grew up
+            with are under one roof again, and a family secret that has stayed buried for years is coming to light.
+          </p>
         </div>
       </section>
 
