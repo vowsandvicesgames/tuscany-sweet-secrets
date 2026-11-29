@@ -122,7 +122,7 @@ function GamesPage() {
       {/* INTRO */}
       <section className="relative pt-40 pb-16 px-6 text-center">
         <h1 className="font-display text-4xl sm:text-6xl text-rose-glow glow-text text-balance">
-          Games &amp; Characters
+          Games & Characters
         </h1>
         <p className="mt-6 max-w-2xl mx-auto font-serif-italic text-rose-glow/80 text-lg">
           Discover the games of Vows & Vices Studio. Sweet Sin of Tuscany, our first 18+ visual novel of forbidden love
@@ -145,7 +145,7 @@ function GamesPage() {
             <iframe
               frameBorder="0"
               className="block w-full rounded-xl"
-              src="https://itch.io/embed/4640956?border_width=0&amp;bg_color=330308&amp;fg_color=F4B0AF&amp;link_color=C1133A&amp;border_color=F4B0AF"
+              src="https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=F4B0AF"
               width="560"
               height="175"
             >
@@ -257,7 +257,7 @@ function GamesPage() {
             New stories are being whispered in the studio.
           </h3>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-            Vows &amp; Vices Studio is just getting started. Future chapters will be announced here.
+            Vows & Vices Studio is just getting started. Future chapters will be announced here.
           </p>
           <p className="mt-6 font-serif-italic text-rose-glow/85 text-lg max-w-2xl mx-auto">
             Every whisper, every reveal, and every new chapter is first shared with our Patreon family. Join us there

@@ -136,7 +136,7 @@ function Index() {
         <div className="relative z-10 mt-6 sm:mt-auto w-full max-w-7xl mx-auto px-6 animate-fade-up">
           <div className="text-left max-w-4xl">
             <p className="font-display tracking-[0.4em] uppercase text-xs sm:text-sm text-rose-glow/80 mb-2">
-              Vows &amp; Vices Studio Proudly Presents
+              Vows & Vices Studio Proudly Presents
             </p>
             <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl text-rose-glow glow-text text-balance">
               <span className="font-serif-italic text-crimson">Sweet Sin</span> of Tuscany
@@ -385,7 +385,7 @@ function Index() {
           <iframe
             frameBorder="0"
             className="block w-full rounded-xl"
-            src="https://itch.io/embed/4640956?border_width=0&amp;bg_color=330308&amp;fg_color=F4B0AF&amp;link_color=C1133A&amp;border_color=F4B0AF"
+            src="https://itch.io/embed/4640956?border_width=0&bg_color=330308&fg_color=F4B0AF&link_color=C1133A&border_color=F4B0AF"
             width="560"
             height="175"
           >
@@ -451,7 +451,7 @@ function Index() {
             <div className="relative">
               <p className="text-muted-foreground max-w-xl mx-auto">
                 Episode 1 is free to play now. Subscribe for episode previews, release news, and announcements from Vows
-                &amp; Vices Studio.
+                & Vices Studio.
               </p>
 
               <Link
