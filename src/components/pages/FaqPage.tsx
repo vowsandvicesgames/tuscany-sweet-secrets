@@ -56,9 +56,9 @@ const TAGS: Record<string, (c: string) => ReactNode> = {
     </Link>
   ),
   studio: (c) => (
-    <Link to="/studio" className={LINK}>
+    <LocLink page="/studio" className={LINK}>
       {c}
-    </Link>
+    </LocLink>
   ),
   itch: external(ITCH_URL, () => trackItchClick(window.location.pathname)),
   patreon: external(PATREON_URL, () => trackPatreonClick(window.location.pathname)),

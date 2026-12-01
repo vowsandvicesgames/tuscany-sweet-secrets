@@ -345,13 +345,12 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
           <p className="font-serif text-lg sm:text-xl leading-relaxed text-foreground/80 text-balance">
             {rich(h.luca, {
               luca: (c) => (
-                <Link
-                  to="/characters/$slug"
-                  params={{ slug: "luca" }}
+                <LocLink
+                  page="/characters/luca"
                   className="font-display text-rose-glow hover:text-crimson transition-colors duration-500"
                 >
                   {c}
-                </Link>
+                </LocLink>
               ),
               i: (c) => <span className="font-serif-italic text-muted-foreground">{c}</span>,
             })}
@@ -360,10 +359,9 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
 
         <div className="max-w-5xl mx-auto mt-6 grid gap-x-12 gap-y-3 sm:grid-cols-2 text-left">
           {STORY_HEROINES.map((s) => (
-            <Link
+            <LocLink
               key={s.slug}
-              to="/characters/$slug"
-              params={{ slug: s.slug }}
+              page={`/characters/${s.slug}`}
               className="group flex items-baseline gap-3 border-b border-crimson/20 pb-4 hover:border-crimson/60 transition-colors duration-500"
             >
               <span className="text-xl shrink-0" aria-hidden="true">
@@ -375,7 +373,7 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
                 </span>
                 : {h.heroines[s.slug]}
               </span>
-            </Link>
+            </LocLink>
           ))}
         </div>
 
@@ -466,12 +464,12 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
                 {h.callText}
               </p>
 
-              <Link
-                to="/studio"
+              <LocLink
+                page="/studio"
                 className="mt-4 inline-flex items-center px-10 py-4 font-display tracking-[0.25em] uppercase text-sm bg-romance border border-crimson/40 hover:shadow-[0_0_80px_oklch(0.52_0.20_18/0.6)] transition-all duration-500 rounded-sm"
               >
                 {h.meetStudio}
-              </Link>
+              </LocLink>
 
               <div className="ornament-divider text-xs tracking-[0.3em] uppercase my-5">{h.joinLetters}</div>
 

@@ -33,9 +33,11 @@ export const HTML_LANG: Record<Locale, string> = {
 
 const DICTS: Record<Locale, Dict> = { en, tr, id, "pt-br": ptBr, es, de, fr };
 
-/** Pages that exist in every language. The blog and everything else stay English-only. */
-export const LOCALIZED_PAGES = ["/", "/story", "/world", "/faq", "/episode-2"] as const;
-export type LocalizedPage = (typeof LOCALIZED_PAGES)[number];
+/** Pages that exist in every language. The blog, sign-in and admin stay English-only. */
+export const LOCALIZED_PAGES = ["/", "/story", "/world", "/faq", "/episode-2", "/studio", "/adult-visual-novels"] as const;
+/** Every character page is translated too. */
+export const CHARACTER_PREFIX = "/characters/";
+export type LocalizedPage = (typeof LOCALIZED_PAGES)[number] | `/characters/${string}`;
 
 export function isTranslatedLocale(value: string): value is Exclude<Locale, "en"> {
   return value !== "en" && (LOCALES as readonly string[]).includes(value);
@@ -60,7 +62,8 @@ export function splitPath(pathname: string): { locale: Locale; page: string } {
 }
 
 export function isLocalizedPage(page: string): page is LocalizedPage {
-  return (LOCALIZED_PAGES as readonly string[]).includes(page);
+  if ((LOCALIZED_PAGES as readonly string[]).includes(page)) return true;
+  return page.startsWith(CHARACTER_PREFIX) && /^[a-z0-9-]+$/.test(page.slice(CHARACTER_PREFIX.length));
 }
 
 export function localizedPath(page: LocalizedPage, locale: Locale): string {

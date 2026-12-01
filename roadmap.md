@@ -5,3 +5,4 @@
 - [ ] Update Episode 2 description copy if user provides their own text.
 - [x] Translate Home, Story, Games, FAQ and Episode 2 into tr, id, pt-br, es, de, fr with a language switcher (own URLs, hreflang, sitemap)
 - [x] Translate the long character stories shown on the Games page cards into the same six languages
+- [x] Translate Studio, Adult Visual Novels and all character pages into the same six languages (blog stays English)

@@ -40,15 +40,13 @@ export function SiteHeader() {
       <LocLink page="/faq" exactActiveClassName="text-rose-glow" onClick={onClick} className={className}>
         {t.nav.faq}
       </LocLink>
-      <Link
-        to="/studio"
-        activeOptions={{ exact: true }}
-        activeProps={{ className: "text-rose-glow" }}
+      <LocLink
+        page="/studio" exactActiveClassName="text-rose-glow"
         onClick={onClick}
         className={className}
       >
         {t.nav.studio}
-      </Link>
+      </LocLink>
     </>
   );
 

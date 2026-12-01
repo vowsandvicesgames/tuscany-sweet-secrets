@@ -15,8 +15,19 @@ describe("website languages", () => {
     assert.deepEqual([...LOCALES], ["en", "tr", "id", "pt-br", "es", "de", "fr"]);
   });
 
-  it("translates Home, Story, Games, FAQ and Episode 2", () => {
-    assert.deepEqual([...LOCALIZED_PAGES], ["/", "/story", "/world", "/faq", "/episode-2"]);
+  it("translates Home, Story, Games, FAQ, Episode 2, Studio and Adult Visual Novels", () => {
+    assert.deepEqual(
+      [...LOCALIZED_PAGES],
+      ["/", "/story", "/world", "/faq", "/episode-2", "/studio", "/adult-visual-novels"],
+    );
+  });
+
+  it("translates every character page and keeps the visitor on it when switching language", () => {
+    assert.equal(localizedPath("/characters/sofia", "tr"), "/tr/characters/sofia");
+    assert.equal(switchTarget("/characters/mia", "de"), "/de/characters/mia");
+    assert.equal(switchTarget("/pt-br/characters/luca", "en"), "/characters/luca");
+    assert.equal(switchTarget("/studio", "fr"), "/fr/studio");
+    assert.equal(switchTarget("/es/adult-visual-novels", "id"), "/id/adult-visual-novels");
   });
 
   it("keeps English at the root and prefixes other languages", () => {

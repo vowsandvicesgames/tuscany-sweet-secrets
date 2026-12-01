@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import vvLogo from "@/assets/vows-vices-logo.webp";
 import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL, VNDB_URL } from "@/lib/links";
 import { LocLink, useT } from "@/i18n";
@@ -22,9 +21,9 @@ export function SiteFooter() {
           <LocLink page="/story" className="hover:text-rose-glow transition-colors">{t.footer.story}</LocLink>
           <LocLink page="/world" className="hover:text-rose-glow transition-colors">{t.footer.games}</LocLink>
           <LocLink page="/episode-2" className="hover:text-rose-glow transition-colors">{t.footer.ep2}</LocLink>
-          <Link to="/studio" className="hover:text-rose-glow transition-colors">{t.footer.studio}</Link>
+          <LocLink page="/studio" className="hover:text-rose-glow transition-colors">{t.footer.studio}</LocLink>
           <LocLink page="/faq" className="hover:text-rose-glow transition-colors">{t.footer.faq}</LocLink>
-          <Link to="/adult-visual-novels" className="hover:text-rose-glow transition-colors">{t.footer.avn}</Link>
+          <LocLink page="/adult-visual-novels" className="hover:text-rose-glow transition-colors">{t.footer.avn}</LocLink>
           <a href={PATREON_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackPatreonClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">{t.footer.patreon} ↗</a>
           <a href="https://x.com/VowsandVice" target="_blank" rel="noopener noreferrer" onClick={() => trackTwitterClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">X / Twitter ↗</a>
           <a href={VNDB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-rose-glow transition-colors">VNDB ↗</a>

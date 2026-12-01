@@ -4,7 +4,17 @@ import { listSitemapSlugs } from "@/lib/blog.functions";
 
 // Kept local (not imported from @/i18n) so the sitemap does not bundle every dictionary.
 const TRANSLATED = ["tr", "id", "pt-br", "es", "de", "fr"];
-const LOCALIZED_PAGES = ["/", "/story", "/world", "/faq", "/episode-2"];
+const CHARACTERS = ["sofia", "mia", "gloria", "bianca", "emily", "paola", "luca"];
+const LOCALIZED_PAGES = [
+  "/",
+  "/story",
+  "/world",
+  "/faq",
+  "/episode-2",
+  "/studio",
+  "/adult-visual-novels",
+  ...CHARACTERS.map((s) => `/characters/${s}`),
+];
 
 const BASE_URL = "https://vowsandvicesstudio.com";
 
@@ -35,7 +45,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.6",
             })),
           ),
-          ...["sofia", "mia", "gloria", "bianca", "emily", "paola", "luca"].map((s) => ({
+          ...CHARACTERS.map((s) => ({
             path: `/characters/${s}`,
             changefreq: "monthly" as const,
             priority: "0.7",

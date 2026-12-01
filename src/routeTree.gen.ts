@@ -21,15 +21,18 @@ import { Route as StoryRouteImport } from './routes/story'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as WorldRouteImport } from './routes/world'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangAdultVisualNovelsRouteImport } from './routes/$lang.adult-visual-novels'
 import { Route as LangEpisode2RouteImport } from './routes/$lang.episode-2'
 import { Route as LangFaqRouteImport } from './routes/$lang.faq'
 import { Route as LangStoryRouteImport } from './routes/$lang.story'
+import { Route as LangStudioRouteImport } from './routes/$lang.studio'
 import { Route as LangWorldRouteImport } from './routes/$lang.world'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CharactersSlugRouteImport } from './routes/characters.$slug'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as GotoSplatRouteImport } from './routes/goto.$'
+import { Route as LangCharactersSlugRouteImport } from './routes/$lang.characters.$slug'
 import { Route as AuthenticatedAdminAutomationsRouteImport } from './routes/_authenticated/admin/automations'
 import { Route as AuthenticatedAdminPatronsRouteImport } from './routes/_authenticated/admin/patrons'
 import { Route as ApiPublicNewsletterSubscribeRouteImport } from './routes/api/public/newsletter-subscribe'
@@ -104,6 +107,11 @@ const LangIndexRoute = LangIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LangRoute,
 } as any)
+const LangAdultVisualNovelsRoute = LangAdultVisualNovelsRouteImport.update({
+  id: '/adult-visual-novels',
+  path: '/adult-visual-novels',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangEpisode2Route = LangEpisode2RouteImport.update({
   id: '/episode-2',
   path: '/episode-2',
@@ -117,6 +125,11 @@ const LangFaqRoute = LangFaqRouteImport.update({
 const LangStoryRoute = LangStoryRouteImport.update({
   id: '/story',
   path: '/story',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangStudioRoute = LangStudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
   getParentRoute: () => LangRoute,
 } as any)
 const LangWorldRoute = LangWorldRouteImport.update({
@@ -148,6 +161,11 @@ const GotoSplatRoute = GotoSplatRouteImport.update({
   id: '/goto/$',
   path: '/goto/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LangCharactersSlugRoute = LangCharactersSlugRouteImport.update({
+  id: '/characters/$slug',
+  path: '/characters/$slug',
+  getParentRoute: () => LangRoute,
 } as any)
 const AuthenticatedAdminAutomationsRoute =
   AuthenticatedAdminAutomationsRouteImport.update({
@@ -241,9 +259,11 @@ export interface FileRoutesByFullPath {
   '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/world': typeof WorldRoute
+  '/$lang/adult-visual-novels': typeof LangAdultVisualNovelsRoute
   '/$lang/episode-2': typeof LangEpisode2Route
   '/$lang/faq': typeof LangFaqRoute
   '/$lang/story': typeof LangStoryRoute
+  '/$lang/studio': typeof LangStudioRoute
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
@@ -251,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/goto/$': typeof GotoSplatRoute
   '/$lang/': typeof LangIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/$lang/characters/$slug': typeof LangCharactersSlugRoute
   '/admin/automations': typeof AuthenticatedAdminAutomationsRoute
   '/admin/patrons': typeof AuthenticatedAdminPatronsRoute
   '/api/public/newsletter-subscribe': typeof ApiPublicNewsletterSubscribeRoute
@@ -276,9 +297,11 @@ export interface FileRoutesByTo {
   '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/world': typeof WorldRoute
+  '/$lang/adult-visual-novels': typeof LangAdultVisualNovelsRoute
   '/$lang/episode-2': typeof LangEpisode2Route
   '/$lang/faq': typeof LangFaqRoute
   '/$lang/story': typeof LangStoryRoute
+  '/$lang/studio': typeof LangStudioRoute
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
@@ -286,6 +309,7 @@ export interface FileRoutesByTo {
   '/goto/$': typeof GotoSplatRoute
   '/$lang': typeof LangIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/$lang/characters/$slug': typeof LangCharactersSlugRoute
   '/admin/automations': typeof AuthenticatedAdminAutomationsRoute
   '/admin/patrons': typeof AuthenticatedAdminPatronsRoute
   '/api/public/newsletter-subscribe': typeof ApiPublicNewsletterSubscribeRoute
@@ -314,9 +338,11 @@ export interface FileRoutesById {
   '/story': typeof StoryRoute
   '/studio': typeof StudioRoute
   '/world': typeof WorldRoute
+  '/$lang/adult-visual-novels': typeof LangAdultVisualNovelsRoute
   '/$lang/episode-2': typeof LangEpisode2Route
   '/$lang/faq': typeof LangFaqRoute
   '/$lang/story': typeof LangStoryRoute
+  '/$lang/studio': typeof LangStudioRoute
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
@@ -324,6 +350,7 @@ export interface FileRoutesById {
   '/goto/$': typeof GotoSplatRoute
   '/$lang/': typeof LangIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/$lang/characters/$slug': typeof LangCharactersSlugRoute
   '/_authenticated/admin/automations': typeof AuthenticatedAdminAutomationsRoute
   '/_authenticated/admin/patrons': typeof AuthenticatedAdminPatronsRoute
   '/api/public/newsletter-subscribe': typeof ApiPublicNewsletterSubscribeRoute
@@ -352,9 +379,11 @@ export interface FileRouteTypes {
     | '/story'
     | '/studio'
     | '/world'
+    | '/$lang/adult-visual-novels'
     | '/$lang/episode-2'
     | '/$lang/faq'
     | '/$lang/story'
+    | '/$lang/studio'
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
@@ -362,6 +391,7 @@ export interface FileRouteTypes {
     | '/goto/$'
     | '/$lang/'
     | '/blog/'
+    | '/$lang/characters/$slug'
     | '/admin/automations'
     | '/admin/patrons'
     | '/api/public/newsletter-subscribe'
@@ -387,9 +417,11 @@ export interface FileRouteTypes {
     | '/story'
     | '/studio'
     | '/world'
+    | '/$lang/adult-visual-novels'
     | '/$lang/episode-2'
     | '/$lang/faq'
     | '/$lang/story'
+    | '/$lang/studio'
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
@@ -397,6 +429,7 @@ export interface FileRouteTypes {
     | '/goto/$'
     | '/$lang'
     | '/blog'
+    | '/$lang/characters/$slug'
     | '/admin/automations'
     | '/admin/patrons'
     | '/api/public/newsletter-subscribe'
@@ -424,9 +457,11 @@ export interface FileRouteTypes {
     | '/story'
     | '/studio'
     | '/world'
+    | '/$lang/adult-visual-novels'
     | '/$lang/episode-2'
     | '/$lang/faq'
     | '/$lang/story'
+    | '/$lang/studio'
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
@@ -434,6 +469,7 @@ export interface FileRouteTypes {
     | '/goto/$'
     | '/$lang/'
     | '/blog/'
+    | '/$lang/characters/$slug'
     | '/_authenticated/admin/automations'
     | '/_authenticated/admin/patrons'
     | '/api/public/newsletter-subscribe'
@@ -565,6 +601,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/adult-visual-novels': {
+      id: '/$lang/adult-visual-novels'
+      path: '/adult-visual-novels'
+      fullPath: '/$lang/adult-visual-novels'
+      preLoaderRoute: typeof LangAdultVisualNovelsRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/episode-2': {
       id: '/$lang/episode-2'
       path: '/episode-2'
@@ -584,6 +627,13 @@ declare module '@tanstack/react-router' {
       path: '/story'
       fullPath: '/$lang/story'
       preLoaderRoute: typeof LangStoryRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/studio': {
+      id: '/$lang/studio'
+      path: '/studio'
+      fullPath: '/$lang/studio'
+      preLoaderRoute: typeof LangStudioRouteImport
       parentRoute: typeof LangRoute
     }
     '/$lang/world': {
@@ -627,6 +677,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/goto/$'
       preLoaderRoute: typeof GotoSplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$lang/characters/$slug': {
+      id: '/$lang/characters/$slug'
+      path: '/characters/$slug'
+      fullPath: '/$lang/characters/$slug'
+      preLoaderRoute: typeof LangCharactersSlugRouteImport
+      parentRoute: typeof LangRoute
     }
     '/_authenticated/admin/automations': {
       id: '/_authenticated/admin/automations'
@@ -747,19 +804,25 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface LangRouteChildren {
+  LangAdultVisualNovelsRoute: typeof LangAdultVisualNovelsRoute
   LangEpisode2Route: typeof LangEpisode2Route
   LangFaqRoute: typeof LangFaqRoute
   LangStoryRoute: typeof LangStoryRoute
+  LangStudioRoute: typeof LangStudioRoute
   LangWorldRoute: typeof LangWorldRoute
   LangIndexRoute: typeof LangIndexRoute
+  LangCharactersSlugRoute: typeof LangCharactersSlugRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
+  LangAdultVisualNovelsRoute: LangAdultVisualNovelsRoute,
   LangEpisode2Route: LangEpisode2Route,
   LangFaqRoute: LangFaqRoute,
   LangStoryRoute: LangStoryRoute,
+  LangStudioRoute: LangStudioRoute,
   LangWorldRoute: LangWorldRoute,
   LangIndexRoute: LangIndexRoute,
+  LangCharactersSlugRoute: LangCharactersSlugRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)

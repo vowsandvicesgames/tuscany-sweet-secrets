@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { HTML_LANG, LocLink, SITE_URL, alternateLinks, getDict, localizedPath, useT, type Locale } from "@/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -233,14 +232,13 @@ export function GamesPage({ stories }: { stories?: Record<string, string> }) {
             {characters
               .filter((c) => characterSlugs.includes(c.slug))
               .map((c) => (
-                <Link
+                <LocLink
                   key={c.slug}
-                  to="/characters/$slug"
-                  params={{ slug: c.slug }}
+                  page={`/characters/${c.slug}`}
                   className="px-5 py-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-rose-glow border border-crimson/40 hover:border-crimson rounded-sm"
                 >
                   {w.storyOf.replace("{name}", c.name)}
-                </Link>
+                </LocLink>
               ))}
           </div>
         </div>
