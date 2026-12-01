@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts, useLocation } from
 import { useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { AgeGate } from "@/components/AgeGate";
+import { HTML_LANG, useLocale } from "@/i18n";
 
 
 import appCss from "../styles.css?url";
@@ -60,8 +61,9 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const locale = useLocale();
   return (
-    <html lang="en">
+    <html lang={HTML_LANG[locale]}>
       <head>
         <HeadContent />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-JR23CT9FXS"></script>

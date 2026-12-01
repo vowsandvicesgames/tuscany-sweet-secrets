@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { useT } from "@/i18n";
 
 const STORAGE_KEY = "vv-age-verified";
 
 export function AgeGate() {
   const { pathname } = useLocation();
+  const t = useT();
   const bypass = pathname === "/email/unsubscribe";
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -54,35 +56,33 @@ export function AgeGate() {
           id="age-gate-title"
           className="font-serif text-3xl text-foreground"
         >
-          Mature Content
+          {t.age.title}
         </h2>
         <p className="mt-3 text-sm uppercase tracking-[0.2em] text-muted-foreground">
           Vows & Vices Studio
         </p>
         <p className="mt-6 text-base text-foreground/90 leading-relaxed">
-          This site contains content intended for adult audiences (18+),
-          including themes of romance, sexuality, and mature storytelling.
+          {t.age.body}
         </p>
         <p className="mt-4 text-base text-foreground/90">
-          Are you 18 years of age or older?
+          {t.age.question}
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
             onClick={confirm}
             className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Yes, I'm 18+
+            {t.age.yes}
           </button>
           <button
             onClick={deny}
             className="inline-flex items-center justify-center rounded-md border border-border bg-transparent px-6 py-3 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-muted"
           >
-            No, exit
+            {t.age.no}
           </button>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          By entering, you confirm you are of legal age to view adult content in
-          your jurisdiction.
+          {t.age.note}
         </p>
       </div>
     </div>

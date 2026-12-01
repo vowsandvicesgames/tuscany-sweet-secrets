@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import vvLogo from "@/assets/vows-vices-logo.webp";
 import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL, VNDB_URL } from "@/lib/links";
+import { LocLink, useT } from "@/i18n";
 import { trackRedditClick, trackPatreonClick, trackDiscordClick, trackTwitterClick } from "@/lib/analytics";
 
 
 
 export function SiteFooter() {
+  const t = useT();
   return (
     <footer className="border-t border-border/40 bg-ink/60 mt-32">
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 md:grid-cols-3">
@@ -13,17 +15,17 @@ export function SiteFooter() {
           <img src={vvLogo} alt="" width={56} height={56} loading="lazy" decoding="async" className="rounded-full" />
           <div>
             <div className="font-display text-lg text-rose-glow tracking-wider">Vows &amp; Vices</div>
-            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Independent Studio</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.footer.independent}</div>
           </div>
         </div>
         <nav className="flex flex-col gap-2 text-sm text-muted-foreground">
-          <Link to="/story" className="hover:text-rose-glow transition-colors">The Story</Link>
-          <Link to="/world" className="hover:text-rose-glow transition-colors">The Games</Link>
-          <Link to="/episode-2" className="hover:text-rose-glow transition-colors">Episode 2 — Coming Soon</Link>
-          <Link to="/studio" className="hover:text-rose-glow transition-colors">The Studio</Link>
-          <Link to="/faq" className="hover:text-rose-glow transition-colors">About the Game / FAQ</Link>
-          <Link to="/adult-visual-novels" className="hover:text-rose-glow transition-colors">Adult Visual Novels Like the Best of the Genre</Link>
-          <a href={PATREON_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackPatreonClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">Support on Patreon ↗</a>
+          <LocLink page="/story" className="hover:text-rose-glow transition-colors">{t.footer.story}</LocLink>
+          <LocLink page="/world" className="hover:text-rose-glow transition-colors">{t.footer.games}</LocLink>
+          <LocLink page="/episode-2" className="hover:text-rose-glow transition-colors">{t.footer.ep2}</LocLink>
+          <Link to="/studio" className="hover:text-rose-glow transition-colors">{t.footer.studio}</Link>
+          <LocLink page="/faq" className="hover:text-rose-glow transition-colors">{t.footer.faq}</LocLink>
+          <Link to="/adult-visual-novels" className="hover:text-rose-glow transition-colors">{t.footer.avn}</Link>
+          <a href={PATREON_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackPatreonClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">{t.footer.patreon} ↗</a>
           <a href="https://x.com/VowsandVice" target="_blank" rel="noopener noreferrer" onClick={() => trackTwitterClick(window.location.pathname)} className="hover:text-rose-glow transition-colors">X / Twitter ↗</a>
           <a href={VNDB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-rose-glow transition-colors">VNDB ↗</a>
         </nav>
@@ -68,9 +70,9 @@ export function SiteFooter() {
 
 
         <div className="text-sm text-muted-foreground">
-          <p className="font-serif-italic text-rose-glow/80 mb-2">"Will you taste the Sweet Sin of Tuscany?"</p>
-          <p>© {new Date().getFullYear()} Vows &amp; Vices Studio. All rights reserved.</p>
-          <p className="text-xs mt-1">Mature audiences. 18+</p>
+          <p className="font-serif-italic text-rose-glow/80 mb-2">"{t.footer.quote}"</p>
+          <p>© {new Date().getFullYear()} Vows &amp; Vices Studio. {t.footer.rights}</p>
+          <p className="text-xs mt-1">{t.footer.mature}</p>
         </div>
       </div>
     </footer>
