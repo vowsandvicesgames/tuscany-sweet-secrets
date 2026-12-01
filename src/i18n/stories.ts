@@ -1,4 +1,4 @@
-import type { Locale } from "./index";
+import type { Locale } from "./core";
 
 /** Translated character backstories, keyed by character slug. Loaded per language so English visitors don't download them. */
 export async function loadStories(locale: Locale): Promise<Record<string, string>> {
