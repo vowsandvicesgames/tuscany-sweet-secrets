@@ -88,7 +88,7 @@ export const en = {
   },
   story: {
     title: "Sweet Sin of Tuscany Story — Forbidden Love & a Buried Secret",
-    desc: "You play Luca, a former soldier back in a Tuscan villa after five years of exile. Childhood loves, one roof, and a family secret coming to light. Episode 1 free.",
+    desc: "Play Luca, a former soldier home in a Tuscan villa after five years of exile. Childhood loves under one roof and a buried family secret. Episode 1 is free.",
     eyebrow: "Episode 1 — Arrival",
     h1: "The Story",
     intro:
