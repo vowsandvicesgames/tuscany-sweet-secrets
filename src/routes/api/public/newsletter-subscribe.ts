@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createClient } from '@supabase/supabase-js'
 import * as React from 'react'
-import { render } from '@react-email/components'
+import { render } from '@react-email/render'
+import { EmailAPIError, sendLovableEmail } from '@lovable.dev/email-js'
 import { z } from 'zod'
 import { TEMPLATES } from '@/lib/email-templates/registry'
+import { logEmailSend } from '@/lib/email-send-log'
 
 const SITE_NAME = 'Vows & Vices'
 const SENDER_DOMAIN = 'notify.vowsandvicesstudio.com'
@@ -13,12 +15,6 @@ const bodySchema = z.object({
   email: z.string().trim().email().max(255),
   source: z.string().max(64).optional(),
 })
-
-function generateToken(): string {
-  const bytes = new Uint8Array(32)
-  crypto.getRandomValues(bytes)
-  return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('')
-}
 
 export const Route = createFileRoute('/api/public/newsletter-subscribe')({
   server: {
@@ -57,81 +53,71 @@ export const Route = createFileRoute('/api/public/newsletter-subscribe')({
           return Response.json({ success: true, alreadySubscribed: true })
         }
 
-        // 2. Check suppression
-        const { data: suppressed } = await supabase
-          .from('suppressed_emails').select('id').eq('email', email).maybeSingle()
-        if (suppressed) {
-          return Response.json({ success: true, suppressed: true })
-        }
-
-        // 3. Render welcome template and enqueue
+        // 2. Render the welcome email and send it. Lovable blocks recipients
+        // who unsubscribed, bounced or complained, and adds the unsubscribe footer.
         const template = TEMPLATES['newsletter-welcome']
         if (!template) {
           return Response.json({ success: true })
         }
-        const messageId = crypto.randomUUID()
-
-        // Get-or-create unsubscribe token
-        let unsubscribeToken: string
-        const { data: existing } = await supabase
-          .from('email_unsubscribe_tokens').select('token, used_at').eq('email', email).maybeSingle()
-        if (existing && !existing.used_at) {
-          unsubscribeToken = existing.token
-        } else {
-          unsubscribeToken = generateToken()
-          await supabase.from('email_unsubscribe_tokens').upsert(
-            { token: unsubscribeToken, email },
-            { onConflict: 'email', ignoreDuplicates: true },
-          )
-          const { data: stored } = await supabase
-            .from('email_unsubscribe_tokens').select('token').eq('email', email).maybeSingle()
-          if (stored) unsubscribeToken = stored.token
-        }
-
-        const unsubscribeUrl = `https://${FROM_DOMAIN}/email/unsubscribe?token=${unsubscribeToken}`
-        const element = React.createElement(template.component, { unsubscribeUrl })
-        const html = await render(element)
-        const text = await render(element, { plainText: true })
-        const subject = typeof template.subject === 'function' ? template.subject({}) : template.subject
-
-        await supabase.from('email_send_log').insert({
-          message_id: messageId,
-          template_name: 'newsletter-welcome',
-          recipient_email: email,
-          status: 'pending',
-        })
-
-        const { error: enqueueError } = await supabase.rpc('enqueue_email', {
-          queue_name: 'transactional_emails',
-          payload: {
-            message_id: messageId,
-            to: email,
-            from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-            sender_domain: SENDER_DOMAIN,
-            subject,
-            html,
-            text,
-            purpose: 'transactional',
-            label: 'newsletter-welcome',
-            idempotency_key: `newsletter-welcome-${email}`,
-            unsubscribe_token: unsubscribeToken,
-            queued_at: new Date().toISOString(),
-          },
-        })
-
-        if (enqueueError) {
-          console.error('Failed to enqueue welcome email', { error: enqueueError })
-          await supabase.from('email_send_log').insert({
-            message_id: messageId,
-            template_name: 'newsletter-welcome',
-            recipient_email: email,
+        const apiKey = process.env['LOVABLE_API_KEY']
+        if (!apiKey) {
+          console.error('LOVABLE_API_KEY is not configured')
+          await logEmailSend(supabase, {
+            templateName: 'newsletter-welcome',
+            recipientEmail: email,
             status: 'failed',
-            error_message: 'Failed to enqueue',
+            errorMessage: 'LOVABLE_API_KEY is not configured',
           })
           // Subscription still succeeded
           return Response.json({ success: true, emailQueued: false })
         }
 
+        const element = React.createElement(template.component, {})
+        const html = await render(element)
+        const text = await render(element, { plainText: true })
+        const subject = typeof template.subject === 'function' ? template.subject({}) : template.subject
+
+        try {
+          await sendLovableEmail(
+            {
+              to: email,
+              from: { name: SITE_NAME, address: `noreply@${FROM_DOMAIN}` },
+              sender_domain: SENDER_DOMAIN,
+              subject,
+              html,
+              text,
+              purpose: 'transactional',
+              label: 'newsletter-welcome',
+              idempotency_key: `newsletter-welcome-${email}`,
+            },
+            { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] },
+          )
+        } catch (error) {
+          if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
+            await logEmailSend(supabase, {
+              templateName: 'newsletter-welcome',
+              recipientEmail: email,
+              status: 'suppressed',
+            })
+            return Response.json({ success: true, suppressed: true })
+          }
+          const message = error instanceof Error ? error.message : String(error)
+          console.error('Failed to send welcome email', { message })
+          await logEmailSend(supabase, {
+            templateName: 'newsletter-welcome',
+            recipientEmail: email,
+            status: 'failed',
+            errorMessage: message,
+          })
+          // Subscription still succeeded
+          return Response.json({ success: true, emailQueued: false })
+        }
+
+        await logEmailSend(supabase, {
+          templateName: 'newsletter-welcome',
+          recipientEmail: email,
+          status: 'sent',
+        })
         return Response.json({ success: true, emailQueued: true })
       },
     },

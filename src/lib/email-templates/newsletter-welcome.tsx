@@ -3,11 +3,7 @@ import type { TemplateEntry } from "./registry";
 
 const SITE_NAME = "Vows & Vices";
 
-type NewsletterWelcomeProps = {
-  unsubscribeUrl?: string;
-};
-
-const NewsletterWelcomeEmail = ({ unsubscribeUrl }: NewsletterWelcomeProps) => (
+const NewsletterWelcomeEmail = () => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>Episode 1 is free to play now. Your seat at the villa is waiting.</Preview>
@@ -56,14 +52,7 @@ const NewsletterWelcomeEmail = ({ unsubscribeUrl }: NewsletterWelcomeProps) => (
             The {SITE_NAME} Team
           </Text>
           <Text style={mutedFooter}>
-            You're receiving this because you subscribed at vowsandvicesstudio.com.{" "}
-            {unsubscribeUrl ? (
-              <Link href={unsubscribeUrl} style={inlineLink}>
-                Unsubscribe
-              </Link>
-            ) : (
-              "Unsubscribe"
-            )}
+            You're receiving this because you subscribed at vowsandvicesstudio.com.
           </Text>
         </Section>
       </Container>
@@ -75,9 +64,7 @@ export const template = {
   component: NewsletterWelcomeEmail,
   subject: "Welcome to Sweet Sin of Tuscany",
   displayName: "Newsletter welcome",
-  previewData: {
-    unsubscribeUrl: "https://vowsandvicesstudio.com/email/unsubscribe?token=preview",
-  },
+  previewData: {},
 } satisfies TemplateEntry;
 
 const main = {
@@ -144,11 +131,6 @@ const button = {
   borderRadius: "4px",
   textDecoration: "none",
   margin: "0 0 24px",
-};
-
-const inlineLink = {
-  color: "#7a1f1f",
-  textDecoration: "underline",
 };
 
 const footerSection = {

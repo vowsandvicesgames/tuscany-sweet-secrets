@@ -1,5 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createClient } from '@supabase/supabase-js'
+import { EmailAPIError } from '@lovable.dev/email-js'
+import { sendTemplateEmail } from '@/lib/email-templates/send-email'
+import { logEmailSend } from '@/lib/email-send-log'
 
 /**
  * Processes pending patron events and sends the matching one-to-one
@@ -40,10 +43,10 @@ export const Route = createFileRoute('/api/public/patron-automations-run')({
           .order('created_at', { ascending: true })
           .limit(100)
 
-        const origin = new URL(request.url).origin
         let sent = 0
         let skipped = 0
         let failed = 0
+        let rateLimited = false
 
         for (const ev of events ?? []) {
           const rule = (rules ?? []).find((r: any) => r.trigger_type === ev.event_type)
@@ -65,29 +68,39 @@ export const Route = createFileRoute('/api/public/patron-automations-run')({
           }
 
           try {
-            const res = await fetch(`${origin}/lovable/email/transactional/send`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${serviceKey}`,
+            const result = await sendTemplateEmail(rule.template_name, ev.email, {
+              idempotencyKey: `patron-event-${ev.id}`,
+              templateData: {
+                name: ev.full_name ?? undefined,
+                ...(ev.details ?? {}),
               },
-              body: JSON.stringify({
-                templateName: rule.template_name,
-                recipientEmail: ev.email,
-                idempotencyKey: `patron-event-${ev.id}`,
-                templateData: {
-                  name: ev.full_name ?? undefined,
-                  ...(ev.details ?? {}),
-                },
-              }),
             })
-            if (!res.ok) throw new Error(`send failed (${res.status})`)
+            await logEmailSend(supabase, {
+              templateName: rule.template_name,
+              recipientEmail: ev.email,
+              status: result.sent ? 'sent' : 'suppressed',
+            })
             await supabase
               .from('patron_events')
               .update({ status: 'sent', processed_at: new Date().toISOString(), automation_id: rule.id, error: null })
               .eq('id', ev.id)
             sent++
           } catch (e: any) {
+            // Sending too fast: leave this event and the rest pending so the
+            // next scheduled run retries them after the wait.
+            if (e instanceof EmailAPIError && e.status === 429) {
+              console.warn('Patron emails rate limited; remaining events wait for the next run', {
+                retryAfterSeconds: e.retryAfterSeconds ?? 60,
+              })
+              rateLimited = true
+              break
+            }
+            await logEmailSend(supabase, {
+              templateName: rule.template_name,
+              recipientEmail: ev.email,
+              status: 'failed',
+              errorMessage: e?.message ?? 'Unknown error',
+            })
             await supabase
               .from('patron_events')
               .update({
@@ -101,7 +114,7 @@ export const Route = createFileRoute('/api/public/patron-automations-run')({
           }
         }
 
-        return Response.json({ success: true, sent, skipped, failed })
+        return Response.json({ success: true, sent, skipped, failed, rateLimited })
       },
     },
   },

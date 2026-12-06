@@ -30,7 +30,6 @@ import { Route as LangWorldRouteImport } from './routes/$lang.world'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CharactersSlugRouteImport } from './routes/characters.$slug'
-import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as GotoSplatRouteImport } from './routes/goto.$'
 import { Route as LangCharactersSlugRouteImport } from './routes/$lang.characters.$slug'
 import { Route as AuthenticatedAdminAutomationsRouteImport } from './routes/_authenticated/admin/automations'
@@ -39,14 +38,12 @@ import { Route as ApiPublicNewsletterSubscribeRouteImport } from './routes/api/p
 import { Route as ApiPublicPatreonPatronsSyncRouteImport } from './routes/api/public/patreon-patrons-sync'
 import { Route as ApiPublicPatreonSyncRouteImport } from './routes/api/public/patreon-sync'
 import { Route as ApiPublicPatronAutomationsRunRouteImport } from './routes/api/public/patron-automations-run'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
+import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as AuthenticatedAdminBlogIndexRouteImport } from './routes/_authenticated/admin/blog/index'
 import { Route as AuthenticatedAdminBlogIdRouteImport } from './routes/_authenticated/admin/blog/$id'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -152,11 +149,6 @@ const CharactersSlugRoute = CharactersSlugRouteImport.update({
   path: '/characters/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
-  id: '/email/unsubscribe',
-  path: '/email/unsubscribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GotoSplatRoute = GotoSplatRouteImport.update({
   id: '/goto/$',
   path: '/goto/$',
@@ -202,9 +194,9 @@ const ApiPublicPatronAutomationsRunRoute =
     path: '/api/public/patron-automations-run',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
+const LovableEmailEventsRoute = LovableEmailEventsRouteImport.update({
+  id: '/lovable/email/events',
+  path: '/lovable/email/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminBlogIndexRoute =
@@ -229,22 +221,10 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
   path: '/lovable/email/auth/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
     path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -267,7 +247,6 @@ export interface FileRoutesByFullPath {
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
-  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/goto/$': typeof GotoSplatRoute
   '/$lang/': typeof LangIndexRoute
   '/blog/': typeof BlogIndexRoute
@@ -278,13 +257,11 @@ export interface FileRoutesByFullPath {
   '/api/public/patreon-patrons-sync': typeof ApiPublicPatreonPatronsSyncRoute
   '/api/public/patreon-sync': typeof ApiPublicPatreonSyncRoute
   '/api/public/patron-automations-run': typeof ApiPublicPatronAutomationsRunRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/admin/blog/$id': typeof AuthenticatedAdminBlogIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/admin/blog/': typeof AuthenticatedAdminBlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -305,7 +282,6 @@ export interface FileRoutesByTo {
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
-  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/goto/$': typeof GotoSplatRoute
   '/$lang': typeof LangIndexRoute
   '/blog': typeof BlogIndexRoute
@@ -316,13 +292,11 @@ export interface FileRoutesByTo {
   '/api/public/patreon-patrons-sync': typeof ApiPublicPatreonPatronsSyncRoute
   '/api/public/patreon-sync': typeof ApiPublicPatreonSyncRoute
   '/api/public/patron-automations-run': typeof ApiPublicPatronAutomationsRunRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/admin/blog/$id': typeof AuthenticatedAdminBlogIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/admin/blog': typeof AuthenticatedAdminBlogIndexRoute
 }
 export interface FileRoutesById {
@@ -346,7 +320,6 @@ export interface FileRoutesById {
   '/$lang/world': typeof LangWorldRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/characters/$slug': typeof CharactersSlugRoute
-  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/goto/$': typeof GotoSplatRoute
   '/$lang/': typeof LangIndexRoute
   '/blog/': typeof BlogIndexRoute
@@ -357,13 +330,11 @@ export interface FileRoutesById {
   '/api/public/patreon-patrons-sync': typeof ApiPublicPatreonPatronsSyncRoute
   '/api/public/patreon-sync': typeof ApiPublicPatreonSyncRoute
   '/api/public/patron-automations-run': typeof ApiPublicPatronAutomationsRunRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/_authenticated/admin/blog/$id': typeof AuthenticatedAdminBlogIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/_authenticated/admin/blog/': typeof AuthenticatedAdminBlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -387,7 +358,6 @@ export interface FileRouteTypes {
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
-    | '/email/unsubscribe'
     | '/goto/$'
     | '/$lang/'
     | '/blog/'
@@ -398,13 +368,11 @@ export interface FileRouteTypes {
     | '/api/public/patreon-patrons-sync'
     | '/api/public/patreon-sync'
     | '/api/public/patron-automations-run'
-    | '/lovable/email/suppression'
+    | '/lovable/email/events'
     | '/admin/blog/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/admin/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -425,7 +393,6 @@ export interface FileRouteTypes {
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
-    | '/email/unsubscribe'
     | '/goto/$'
     | '/$lang'
     | '/blog'
@@ -436,13 +403,11 @@ export interface FileRouteTypes {
     | '/api/public/patreon-patrons-sync'
     | '/api/public/patreon-sync'
     | '/api/public/patron-automations-run'
-    | '/lovable/email/suppression'
+    | '/lovable/email/events'
     | '/admin/blog/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/admin/blog'
   id:
     | '__root__'
@@ -465,7 +430,6 @@ export interface FileRouteTypes {
     | '/$lang/world'
     | '/blog/$slug'
     | '/characters/$slug'
-    | '/email/unsubscribe'
     | '/goto/$'
     | '/$lang/'
     | '/blog/'
@@ -476,13 +440,11 @@ export interface FileRouteTypes {
     | '/api/public/patreon-patrons-sync'
     | '/api/public/patreon-sync'
     | '/api/public/patron-automations-run'
-    | '/lovable/email/suppression'
+    | '/lovable/email/events'
     | '/_authenticated/admin/blog/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
-    | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/_authenticated/admin/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -500,19 +462,16 @@ export interface RootRouteChildren {
   WorldRoute: typeof WorldRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CharactersSlugRoute: typeof CharactersSlugRoute
-  EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   GotoSplatRoute: typeof GotoSplatRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicNewsletterSubscribeRoute: typeof ApiPublicNewsletterSubscribeRoute
   ApiPublicPatreonPatronsSyncRoute: typeof ApiPublicPatreonPatronsSyncRoute
   ApiPublicPatreonSyncRoute: typeof ApiPublicPatreonSyncRoute
   ApiPublicPatronAutomationsRunRoute: typeof ApiPublicPatronAutomationsRunRoute
-  LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
+  LovableEmailEventsRoute: typeof LovableEmailEventsRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
-  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
-  LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -664,13 +623,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CharactersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/email/unsubscribe': {
-      id: '/email/unsubscribe'
-      path: '/email/unsubscribe'
-      fullPath: '/email/unsubscribe'
-      preLoaderRoute: typeof EmailUnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/goto/$': {
       id: '/goto/$'
       path: '/goto/$'
@@ -727,11 +679,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPatronAutomationsRunRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+    '/lovable/email/events': {
+      id: '/lovable/email/events'
+      path: '/lovable/email/events'
+      fullPath: '/lovable/email/events'
+      preLoaderRoute: typeof LovableEmailEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/blog/': {
@@ -762,25 +714,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
       fullPath: '/lovable/email/transactional/preview'
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -841,19 +779,16 @@ const rootRouteChildren: RootRouteChildren = {
   WorldRoute: WorldRoute,
   BlogSlugRoute: BlogSlugRoute,
   CharactersSlugRoute: CharactersSlugRoute,
-  EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   GotoSplatRoute: GotoSplatRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicNewsletterSubscribeRoute: ApiPublicNewsletterSubscribeRoute,
   ApiPublicPatreonPatronsSyncRoute: ApiPublicPatreonPatronsSyncRoute,
   ApiPublicPatreonSyncRoute: ApiPublicPatreonSyncRoute,
   ApiPublicPatronAutomationsRunRoute: ApiPublicPatronAutomationsRunRoute,
-  LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
+  LovableEmailEventsRoute: LovableEmailEventsRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
-  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
-  LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
