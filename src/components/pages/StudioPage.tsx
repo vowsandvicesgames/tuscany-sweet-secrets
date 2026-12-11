@@ -118,7 +118,7 @@ export function StudioPage() {
 
       <section className="px-6 pb-16 max-w-3xl mx-auto">
         <div className="ornament-divider text-xs tracking-[0.3em] uppercase mb-4">{s.patron}</div>
-        <p className="mb-8 text-center font-serif text-base leading-relaxed text-foreground/80 text-balance">{s.patronText}</p>
+        <p className="mb-8 text-center font-serif text-base leading-relaxed text-foreground/80 text-balance">{rich(s.patronText, { b: (c) => <span className="font-semibold text-crimson">{c}</span> })}</p>
       {/* PATREON BANNER */}
       <section className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-center gap-4 px-6 mt-3 mb-1">
         <a

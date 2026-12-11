@@ -221,7 +221,7 @@ export const de: Dict = {
     patron: "Werde Patron oder tritt kostenlos bei",
     patronHeading: "Tritt hinter den Samtvorhang.",
     patronText:
-      "Du kannst uns auf Patreon oder SubscribeStar kostenlos beitreten, um Entwicklertagebücher, Beiträge hinter den Kulissen und Neuigkeiten zu neuen Episoden zu verfolgen — eine kostenpflichtige Mitgliedschaft ist nicht erforderlich. Stimme über Outfits und mehr ab und gestalte zukünftige Episoden mit.",
+      "Du kannst uns auf Patreon oder SubscribeStar <b>kostenlos</b> beitreten, um Entwicklertagebücher, Beiträge hinter den Kulissen und Neuigkeiten zu neuen Episoden zu verfolgen — eine kostenpflichtige Mitgliedschaft ist nicht erforderlich. Stimme über Outfits und mehr ab und gestalte zukünftige Episoden mit.",
     stayClose: "Bleib in der Nähe",
     note: "Kapitelvorschauen und Release-News. Kein Spam, nur Geheimnisse.",
   },

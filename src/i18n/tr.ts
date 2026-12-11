@@ -221,7 +221,7 @@ export const tr: Dict = {
     patron: "Destekçi Ol veya Ücretsiz Katıl",
     patronHeading: "Kadife perdenin arkasına geç.",
     patronText:
-      "Geliştirici günlüklerini, kamera arkası paylaşımlarını ve yeni bölüm haberlerini takip etmek için Patreon veya SubscribeStar’da bize ücretsiz katılabilirsin — ücretli üyelik gerekmez. Kıyafetler ve daha fazlası için oy vererek gelecek bölümlerin şekillenmesine katkıda bulun.",
+      "Geliştirici günlüklerini, kamera arkası paylaşımlarını ve yeni bölüm haberlerini takip etmek için Patreon veya SubscribeStar’da bize <b>ücretsiz</b> katılabilirsin — ücretli üyelik gerekmez. Kıyafetler ve daha fazlası için oy vererek gelecek bölümlerin şekillenmesine katkıda bulun.",
     stayClose: "Yakın Kal",
     note: "Bölüm ön izlemeleri ve çıkış haberleri. Spam yok, yalnızca sırlar.",
   },
