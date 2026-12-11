@@ -220,7 +220,7 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
         </div>
       </section>
 
-      <section className="relative z-10 px-6 mt-3 max-w-3xl mx-auto">
+      <section className="relative z-10 px-6 pt-12 mt-3 max-w-3xl mx-auto">
         <div className="ornament-divider text-xs tracking-[0.3em] uppercase mb-4">{t.studio.patron}</div>
         <p className="mb-8 text-center font-serif text-base leading-relaxed text-foreground/80 text-balance">{rich(t.studio.patronText, { b: (c) => <span className="font-semibold text-crimson">{c}</span> })}</p>
       </section>
