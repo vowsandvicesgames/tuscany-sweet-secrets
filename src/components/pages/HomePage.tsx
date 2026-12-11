@@ -11,6 +11,7 @@ import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 import emili from "@/assets/character-emily-home.webp";
 import sofia from "@/assets/character-sofia-home.webp";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
+import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
 
 import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL, ITCH_URL } from "@/lib/links";
 import {
@@ -219,18 +220,35 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
       </section>
 
       {/* PATREON BANNER */}
-      <section className="relative z-10 w-full flex justify-center px-6 mt-3 mb-1">
+      <section className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-center gap-4 px-6 mt-3 mb-1">
         <a
           href={PATREON_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackPatreonClick(window.location.pathname)}
           aria-label={h.patreonAlt}
-          className="group block w-full max-w-[564px] rounded-sm transition-all duration-500 hover:scale-[1.02]"
+          className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
         >
           <img
             src={patreonBanner.url}
             alt={h.patreonAlt}
+            width={564}
+            height={245}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto rounded-sm"
+          />
+        </a>
+        <a
+          href="https://subscribestar.art/vowsandvices"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="SubscribeStar — Vows & Vices"
+          className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
+        >
+          <img
+            src={subscribeStarBanner.url}
+            alt="SubscribeStar — Vows & Vices"
             width={564}
             height={245}
             loading="lazy"

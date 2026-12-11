@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import vvLogo from "@/assets/vows-vices-logo.webp";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
+import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
 import { trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick } from "@/lib/analytics";
@@ -118,18 +119,35 @@ export function StudioPage() {
       <section className="px-6 pb-16 max-w-3xl mx-auto">
         <div className="ornament-divider text-xs tracking-[0.3em] uppercase mb-10">{s.patron}</div>
       {/* PATREON BANNER */}
-      <section className="relative z-10 w-full flex justify-center px-6 mt-3 mb-1">
+      <section className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-center gap-4 px-6 mt-3 mb-1">
         <a
           href={PATREON_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackPatreonClick(window.location.pathname)}
           aria-label={t.home.patreonAlt}
-          className="group block w-full max-w-[564px] rounded-sm transition-all duration-500 hover:scale-[1.02]"
+          className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
         >
           <img
             src={patreonBanner.url}
             alt={t.home.patreonAlt}
+            width={564}
+            height={245}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto rounded-sm"
+          />
+        </a>
+        <a
+          href="https://subscribestar.art/vowsandvices"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="SubscribeStar — Vows & Vices"
+          className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
+        >
+          <img
+            src={subscribeStarBanner.url}
+            alt="SubscribeStar — Vows & Vices"
             width={564}
             height={245}
             loading="lazy"
