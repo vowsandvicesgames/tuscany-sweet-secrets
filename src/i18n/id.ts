@@ -221,7 +221,7 @@ export const id: Dict = {
     patron: "Jadi Patron atau Bergabung Gratis",
     patronHeading: "Melangkahlah ke balik tirai beludru.",
     patronText:
-      "Kamu bisa bergabung dengan kami di Patreon atau SubscribeStar secara gratis — tidak perlu keanggotaan berbayar.",
+      "Kamu bisa bergabung dengan kami di Patreon atau SubscribeStar secara gratis untuk mengikuti catatan pengembangan, postingan di balik layar, dan kabar episode baru — tidak perlu keanggotaan berbayar. Ikut voting untuk pakaian dan banyak lagi, serta bantu membentuk episode mendatang.",
     stayClose: "Tetap Dekat",
     note: "Pratinjau bab dan kabar rilis. Tanpa spam, hanya rahasia.",
   },

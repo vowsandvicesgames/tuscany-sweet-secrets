@@ -221,7 +221,7 @@ export const fr: Dict = {
     patron: "Deviens mécène ou rejoins-nous gratuitement",
     patronHeading: "Passe derrière le rideau de velours.",
     patronText:
-      "Tu peux nous rejoindre gratuitement sur Patreon — aucun abonnement payant n’est nécessaire.",
+      "Tu peux nous rejoindre gratuitement sur Patreon ou SubscribeStar pour suivre les journaux de développement, les publications dans les coulisses et les nouvelles des prochains épisodes — aucun abonnement payant n’est nécessaire. Vote sur les tenues et bien plus encore, et aide à façonner les futurs épisodes.",
     stayClose: "Reste tout près",
     note: "Aperçus des chapitres et nouvelles des sorties. Pas de spam, seulement des secrets.",
   },

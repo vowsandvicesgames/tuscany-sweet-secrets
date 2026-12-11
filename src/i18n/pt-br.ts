@@ -221,7 +221,7 @@ export const ptBr: Dict = {
     patron: "Torne-se um Patrono ou Participe de Graça",
     patronHeading: "Passe para trás da cortina de veludo.",
     patronText:
-      "Você pode se juntar a nós no Patreon ou SubscribeStar de graça — não é necessário ter uma assinatura paga.",
+      "Você pode se juntar a nós no Patreon ou SubscribeStar de graça para acompanhar os diários de desenvolvimento, as publicações dos bastidores e as novidades dos novos episódios — não é necessário ter uma assinatura paga. Vote em roupas e muito mais, e ajude a moldar os próximos episódios.",
     stayClose: "Fique por Perto",
     note: "Prévias dos capítulos e notícias de lançamento. Sem spam, só segredos.",
   },
