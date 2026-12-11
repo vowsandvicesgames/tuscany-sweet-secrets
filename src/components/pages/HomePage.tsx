@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Embers } from "@/components/Embers";
@@ -365,13 +366,14 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
         <div className="max-w-3xl mx-auto mt-7 h-px bg-gradient-to-r from-transparent via-crimson/45 to-transparent" />
 
         <div className="max-w-4xl mx-auto mt-[104px] text-center">
-          <h2 className="mb-6 font-display text-3xl sm:text-4xl text-rose-glow">
+          <h2 className="ornament-divider mb-6 font-sans text-xs tracking-[0.4em] uppercase">
             <LocLink
               page="/world"
               hash="meet-the-characters"
-              className="hover:text-crimson transition-colors duration-500"
+              className="inline-flex min-w-0 items-center justify-center gap-3 hover:text-crimson transition-colors duration-500"
             >
-              {t.world.meet}<span className="ml-3" aria-hidden="true">→</span>
+              <span>{t.world.meet}</span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </LocLink>
           </h2>
           <p className="font-serif text-lg sm:text-xl leading-relaxed text-foreground/80 text-balance">
