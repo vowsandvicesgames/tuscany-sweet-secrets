@@ -219,7 +219,7 @@ export const en = {
     patron: "Become a Patron or Join for Free",
     patronHeading: "Step behind the velvet curtain.",
     patronText:
-      "You can join us on Patreon for free — no paid membership required.",
+      "You can join us on Patreon or SubscribeStar for free — no paid membership required.",
     stayClose: "Stay Close",
     note: "Chapter previews and release news. No spam, only secrets.",
   },

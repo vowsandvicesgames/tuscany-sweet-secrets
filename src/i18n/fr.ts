@@ -57,7 +57,7 @@ export const fr: Dict = {
     exploreGame: "Découvrir le jeu",
     supportPatreon: "Soutiens-nous sur Patreon",
     genreLine: "Visual Novel * Romance * 18+",
-    patreonAlt: "Soutiens-nous sur Patreon — accès anticipé, scènes bonus, fonds d'écran, aperçus",
+    patreonAlt: "Soutiens-nous sur Patreon ou SubscribeStar — accès anticipé, scènes bonus, fonds d'écran, aperçus",
     joinReddit: "Rejoindre Reddit",
     devLogs: "Journaux de développement",
     visitBlog: "Voir le blog",

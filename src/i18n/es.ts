@@ -221,7 +221,7 @@ export const es: Dict = {
     patron: "Hazte Mecenas o Únete Gratis",
     patronHeading: "Pasa detrás del telón de terciopelo.",
     patronText:
-      "Puedes unirte a nosotros en Patreon gratis — no necesitas una suscripción de pago.",
+      "Puedes unirte a nosotros en Patreon o SubscribeStar gratis — no necesitas una suscripción de pago.",
     stayClose: "Quédate Cerca",
     note: "Avances de capítulos y noticias de lanzamiento. Sin spam, solo secretos.",
   },
