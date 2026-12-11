@@ -216,10 +216,10 @@ export const en = {
     quote: '"We write the stories we swore we would never tell anyone."',
     p1: "Vows & Vices is a small studio devoted to one craft: moody, character-driven 18+ stories. Every choice matters. Every word is carefully chosen. Every scene is created to be seen more than once.",
     p2: "<b>Sweet Sin of Tuscany</b> is our first 18+ romantic visual novel about the people you can’t stop loving and the families that won’t let you love them.",
-    patron: "Become a Patron",
+    patron: "Become a Patron or Join for Free",
     patronHeading: "Step behind the velvet curtain.",
     patronText:
-      "Patrons receive early chapter previews, character sketches, behind the scenes notes, and a vote on what happens next at the Sweet Sin of Tuscany.",
+      "You can join us on Patreon for free — no paid membership required.",
     stayClose: "Stay Close",
     note: "Chapter previews and release news. No spam, only secrets.",
   },

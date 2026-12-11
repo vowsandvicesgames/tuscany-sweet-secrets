@@ -218,10 +218,10 @@ export const tr: Dict = {
     quote: "“Kimseye anlatmayacağımıza yemin ettiğimiz hikâyeleri yazıyoruz.”",
     p1: "Vows & Vices, tek bir zanaata adanmış küçük bir stüdyo: atmosferik, karakter odaklı 18+ hikâyeler. Her seçim önemlidir. Her kelime özenle seçilir. Her sahne bir kereden fazla izlenmek için yaratılır.",
     p2: "<b>Sweet Sin of Tuscany</b>, sevmekten vazgeçemediğin insanları ve onları sevmene izin vermeyen aileleri anlatan ilk 18+ romantik görsel romanımız.",
-    patron: "Destekçi Ol",
+    patron: "Destekçi Ol veya Ücretsiz Katıl",
     patronHeading: "Kadife perdenin arkasına geç.",
     patronText:
-      "Destekçiler bölümlerin erken ön izlemelerini, karakter eskizlerini ve kamera arkası notlarını alır; Sweet Sin of Tuscany'de bundan sonra ne olacağı konusunda da oy kullanır.",
+      "Patreon’da bize ücretsiz katılabilirsin — ücretli üyelik gerekmez.",
     stayClose: "Yakın Kal",
     note: "Bölüm ön izlemeleri ve çıkış haberleri. Spam yok, yalnızca sırlar.",
   },

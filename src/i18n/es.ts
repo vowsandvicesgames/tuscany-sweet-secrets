@@ -218,10 +218,10 @@ export const es: Dict = {
     quote: "“Escribimos las historias que juramos no contarle nunca a nadie.”",
     p1: "Vows & Vices es un pequeño estudio dedicado a un solo oficio: historias 18+ con mucha atmósfera y centradas en los personajes. Cada decisión importa. Cada palabra se elige con cuidado. Cada escena está creada para verse más de una vez.",
     p2: "<b>Sweet Sin of Tuscany</b> es nuestra primera novela visual romántica 18+, sobre las personas a las que no puedes dejar de amar y las familias que no te dejan amarlas.",
-    patron: "Hazte Mecenas",
+    patron: "Hazte Mecenas o Únete Gratis",
     patronHeading: "Pasa detrás del telón de terciopelo.",
     patronText:
-      "Los mecenas reciben avances anticipados de los capítulos, bocetos de personajes, notas entre bastidores y un voto sobre lo que ocurre a continuación en Sweet Sin of Tuscany.",
+      "Puedes unirte a nosotros en Patreon gratis — no necesitas una suscripción de pago.",
     stayClose: "Quédate Cerca",
     note: "Avances de capítulos y noticias de lanzamiento. Sin spam, solo secretos.",
   },

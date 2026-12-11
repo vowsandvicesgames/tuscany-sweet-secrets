@@ -218,10 +218,10 @@ export const id: Dict = {
     quote: "“Kami menulis kisah-kisah yang pernah kami sumpah tak akan kami ceritakan kepada siapa pun.”",
     p1: "Vows & Vices adalah studio kecil yang menekuni satu keahlian: kisah 18+ yang penuh suasana dan berfokus pada karakter. Setiap pilihan berarti. Setiap kata dipilih dengan cermat. Setiap adegan dibuat untuk dilihat lebih dari sekali.",
     p2: "<b>Sweet Sin of Tuscany</b> adalah visual novel romantis 18+ pertama kami tentang orang-orang yang tak bisa berhenti kamu cintai dan keluarga yang tak mengizinkanmu mencintai mereka.",
-    patron: "Jadi Patron",
+    patron: "Jadi Patron atau Bergabung Gratis",
     patronHeading: "Melangkahlah ke balik tirai beludru.",
     patronText:
-      "Patron mendapatkan pratinjau bab lebih awal, sketsa karakter, catatan di balik layar, serta hak suara atas apa yang terjadi selanjutnya di Sweet Sin of Tuscany.",
+      "Kamu bisa bergabung dengan kami di Patreon secara gratis — tidak perlu keanggotaan berbayar.",
     stayClose: "Tetap Dekat",
     note: "Pratinjau bab dan kabar rilis. Tanpa spam, hanya rahasia.",
   },
