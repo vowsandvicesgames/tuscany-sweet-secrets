@@ -17,6 +17,7 @@ export function useT(): Dict {
 type LocLinkProps = Omit<ComponentProps<"a">, "href"> & {
   page: LocalizedPage;
   locale?: Locale;
+  hash?: string;
   exactActiveClassName?: string;
 };
 

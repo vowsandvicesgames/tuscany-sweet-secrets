@@ -218,7 +218,7 @@ export function GamesPage({ stories }: { stories?: Record<string, string> }) {
         </article>
 
         {/* CHARACTERS */}
-        <div className="mt-16">
+        <div id="meet-the-characters" className="mt-16 scroll-mt-40">
           <div className="ornament-divider mb-3 text-xs tracking-[0.4em] uppercase">{w.meet}</div>
           <p className="text-center text-sm text-muted-foreground mb-8 font-serif-italic">
             {w.meetNote}
