@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ITCH_URL, PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
-import { trackItchClick, trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick } from "@/lib/analytics";
+import { trackItchClick, trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick } from "@/lib/analytics";
 import cover from "@/assets/main-wallpaper-ssot-censored.webp.asset.json";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
 import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
@@ -101,6 +101,7 @@ export function AvnPage() {
           href="https://subscribestar.art/vowsandvices"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackSubscribeStarClick(window.location.pathname)}
           aria-label="SubscribeStar — Vows & Vices"
           className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
         >

@@ -5,7 +5,7 @@ import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
 import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 import { ITCH_URL, PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
-import { trackItchClick, trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick } from "@/lib/analytics";
+import { trackItchClick, trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick } from "@/lib/analytics";
 import { SITE_URL, alternateLinks, getDict, localizedPath, rich, useT, type Locale } from "@/i18n";
 
 const EN_OG_DESC =
@@ -120,6 +120,7 @@ export function StoryPage() {
           href="https://subscribestar.art/vowsandvices"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackSubscribeStarClick(window.location.pathname)}
           aria-label="SubscribeStar — Vows & Vices"
           className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
         >

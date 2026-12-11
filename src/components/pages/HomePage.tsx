@@ -21,6 +21,7 @@ import {
   trackItchClick,
   trackDiscordClick,
   trackTwitterClick,
+  trackSubscribeStarClick,
 } from "@/lib/analytics";
 
 import { toast } from "sonner";
@@ -249,6 +250,7 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
           href="https://subscribestar.art/vowsandvices"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackSubscribeStarClick(window.location.pathname)}
           aria-label="SubscribeStar — Vows & Vices"
           className="group block w-full min-w-0 max-w-[564px] sm:flex-1 rounded-sm transition-all duration-500 hover:scale-[1.02]"
         >

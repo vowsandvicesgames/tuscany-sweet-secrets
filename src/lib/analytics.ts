@@ -50,3 +50,11 @@ export function trackTwitterClick(location: string) {
   });
 }
 
+export function trackSubscribeStarClick(location: string) {
+  trackClick("subscribe_star_click", {
+    event_category: "engagement",
+    event_label: "SubscribeStar",
+    page_location: location,
+  });
+}
+
