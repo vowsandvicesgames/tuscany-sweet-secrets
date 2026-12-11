@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { listPublishedPosts } from "@/lib/blog.functions";
-import { HomePage, homeHead, type BlogPost } from "@/components/pages/HomePage";
+import { listLatestPublishedPosts } from "@/lib/blog.functions";
+import { HomePage, homeHead } from "@/components/pages/HomePage";
 
 export const Route = createFileRoute("/")({
-  loader: () => listPublishedPosts(),
+  loader: () => ({ postsPromise: listLatestPublishedPosts() }),
   head: () => homeHead("en"),
   component: Index,
 });
 
 function Index() {
-  const { posts } = Route.useLoaderData() as { posts: BlogPost[] };
-  return <HomePage posts={posts} />;
+  const { postsPromise } = Route.useLoaderData();
+  return <HomePage postsPromise={postsPromise} />;
 }

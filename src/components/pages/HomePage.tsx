@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { Await, Link } from "@tanstack/react-router";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -8,6 +8,8 @@ import { HTML_LANG, LocLink, SITE_URL, alternateLinks, getDict, localizedPath, r
 import logo from "@/assets/sweet-sin-logo.png";
 import gloria from "@/assets/character-gloria-home.webp";
 import cover from "@/assets/main-wallpaper-ssot-censored.webp.asset.json";
+import cover800 from "@/assets/main-wallpaper-ssot-censored-800.webp.asset.json";
+import cover1280 from "@/assets/main-wallpaper-ssot-censored-1280.webp.asset.json";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 import emili from "@/assets/character-emily-home.webp";
 import sofia from "@/assets/character-sofia-home.webp";
@@ -28,6 +30,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email().max(255);
+const coverSrcSet = `${cover800.url} 800w, ${cover1280.url} 1280w, ${cover.url} 1920w`;
 
 const STORY_HEROINES = [
   { emoji: "💗", name: "Emily", slug: "emily" },
@@ -72,7 +75,14 @@ export function homeHead(locale: Locale) {
     ],
     links: [
       ...alternateLinks("/", locale),
-      { rel: "preload", as: "image", href: cover.url, fetchPriority: "high" as const },
+      {
+        rel: "preload",
+        as: "image",
+        href: cover.url,
+        imageSrcSet: coverSrcSet,
+        imageSizes: "100vw",
+        fetchPriority: "high" as const,
+      },
     ],
     scripts: [
       {
@@ -136,17 +146,28 @@ function ItchEmbed() {
       src={src}
       width="560"
       height="175"
-    >
-      <a href="https://vowsandvices.itch.io/sweet-sin-of-tuscany">Sweet Sin of Tuscany by Vows and Vices</a>
-    </iframe>
+    />
   );
 }
 
+function DevLogsFallback({ title }: { title: string }) {
+  return (
+    <section className="relative py-10 px-6" aria-busy="true">
+      <div className="max-w-7xl mx-auto">
+        <div className="ornament-divider mb-5 text-xs tracking-[0.4em] uppercase">{title}</div>
+        <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => (
+            <div key={index} className="aspect-[4/3] rounded-sm border border-crimson/30 bg-card/50 animate-pulse" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-export function HomePage({ posts }: { posts: BlogPost[] }) {
+export function HomePage({ postsPromise }: { postsPromise: Promise<{ posts: BlogPost[] }> }) {
   const t = useT();
   const h = t.home;
-  const latestLogs = posts.slice(0, 5);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
@@ -156,9 +177,11 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
       <section className="relative pt-[128px] sm:pt-[109px] pb-4 overflow-hidden sm:min-h-[calc(109px+56.25vw)] sm:flex sm:flex-col">
         <img
           src={cover.url}
+          srcSet={coverSrcSet}
+          sizes="100vw"
           alt={h.heroAlt}
           width={1920}
-          height={900}
+          height={1080}
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -242,6 +265,7 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
             width={564}
             height={245}
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
             className="w-full h-auto rounded-sm"
           />
@@ -260,6 +284,7 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
             width={564}
             height={245}
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
             className="w-full h-auto rounded-sm"
           />
@@ -308,47 +333,53 @@ export function HomePage({ posts }: { posts: BlogPost[] }) {
         </div>
       </section>
 
-      {/* DEV LOGS */}
+      {/* DEV LOGS: streamed after the hero so this public read cannot delay first paint. */}
+      <Suspense fallback={<DevLogsFallback title={h.devLogs} />}>
+        <Await promise={postsPromise}>
+          {({ posts }) => (
+            <section className="relative py-10 px-6">
+              <div className="max-w-7xl mx-auto">
+                <div className="ornament-divider mb-5 text-xs tracking-[0.4em] uppercase">{h.devLogs}</div>
 
-      <section className="relative py-10 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="ornament-divider mb-5 text-xs tracking-[0.4em] uppercase">{h.devLogs}</div>
-
-          <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-            {latestLogs.map((log) => (
-              <Link
-                key={log.id}
-                to="/blog/$slug"
-                params={{ slug: log.slug }}
-                className="group relative overflow-hidden rounded-sm border border-crimson/30 bg-card hover:border-crimson transition-all duration-500"
-              >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={log.thumbnail_url ?? log.cover_image_url ?? ""}
-                    alt={log.title}
-                    loading="lazy"
-                    decoding="async"
-                    width={820}
-                    height={461}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+                  {posts.slice(0, 5).map((log) => (
+                    <Link
+                      key={log.id}
+                      to="/blog/$slug"
+                      params={{ slug: log.slug }}
+                      className="group relative overflow-hidden rounded-sm border border-crimson/30 bg-card hover:border-crimson transition-all duration-500"
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img
+                          src={log.thumbnail_url ?? log.cover_image_url ?? ""}
+                          alt={log.title}
+                          loading="lazy"
+                          fetchPriority="low"
+                          decoding="async"
+                          width={820}
+                          height={461}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                      </div>
+                      <div className="p-4 text-center">
+                        <h2 className="font-display text-sm sm:text-base text-rose-glow tracking-wider">{log.title}</h2>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-                <div className="p-4 text-center">
-                  <h2 className="font-display text-sm sm:text-base text-rose-glow tracking-wider">{log.title}</h2>
+                <div className="mt-5 text-center">
+                  <Link
+                    to="/blog"
+                    className="inline-flex items-center px-6 py-3 font-display tracking-[0.25em] uppercase text-xs sm:text-sm text-rose-glow border border-crimson/40 hover:border-crimson hover:bg-romance/40 transition-all duration-500 rounded-sm"
+                  >
+                    {h.visitBlog}<span className="ml-3">→</span>
+                  </Link>
                 </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-5 text-center">
-            <Link
-              to="/blog"
-              className="inline-flex items-center px-6 py-3 font-display tracking-[0.25em] uppercase text-xs sm:text-sm text-rose-glow border border-crimson/40 hover:border-crimson hover:bg-romance/40 transition-all duration-500 rounded-sm"
-            >
-              {h.visitBlog}<span className="ml-3">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+              </div>
+            </section>
+          )}
+        </Await>
+      </Suspense>
 
       {/* THE STORY */}
       <section className="relative py-16 px-6">

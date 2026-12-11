@@ -15,6 +15,18 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(asyn
   return { posts: data ?? [] };
 });
 
+export const listLatestPublishedPosts = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("blog_posts")
+    .select("id, slug, title, excerpt, cover_image_url, thumbnail_url, published_at")
+    .eq("published", true)
+    .order("published_at", { ascending: false })
+    .limit(5);
+  if (error) throw new Error(error.message);
+  return { posts: data ?? [] };
+});
+
 export const getPublishedPost = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => slugSchema.parse(d))
   .handler(async ({ data }) => {
