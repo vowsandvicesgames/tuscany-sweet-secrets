@@ -44,7 +44,7 @@ const NewsletterWelcomeEmail = () => (
             <Link href="https://www.reddit.com/user/DowntownPrompt5202/" style={socialPill}>Reddit</Link>
             <Link href="https://x.com/VowsandVice" style={socialPill}>X</Link>
             <Link href="https://bsky.app/profile/vowsandvices.bsky.social" style={socialPill}>Bluesky</Link>
-            <Link href="https://discord.gg/pVkRhe2ZEJ" style={socialPill}>Discord</Link>
+            <Link href="https://discord.com/invite/MKUcxUCutd" style={socialPill}>Discord</Link>
           </Text>
           <Text style={footer}>
             With love,
