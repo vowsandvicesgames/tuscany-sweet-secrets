@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ITCH_URL, PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
 import { trackItchClick, trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick } from "@/lib/analytics";
-import cover from "@/assets/main-wallpaper-ssot-censored.webp.asset.json";
+import cover from "@/assets/tuscany-cast-street.webp.asset.json";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
 import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
@@ -62,7 +62,7 @@ export function AvnPage() {
       <SiteHeader />
 
       <section className="relative pt-[125px] sm:pt-[117px] pb-16 text-center">
-        <img src={cover.url} alt={t.home.heroAlt} loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full max-w-5xl mx-auto h-auto opacity-95" />
+        <img src={cover.url} alt="Sweet Sin of Tuscany — Luca & the cast in Tuscany" loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full max-w-5xl mx-auto h-auto opacity-95" />
         <div className="relative max-w-3xl mx-auto px-6 mt-8">
           <p className="font-display tracking-[0.4em] uppercase text-xs text-rose-glow/80 mb-4">{a.eyebrow}</p>
           <h1 className="font-display text-3xl sm:text-5xl text-rose-glow glow-text text-balance">
