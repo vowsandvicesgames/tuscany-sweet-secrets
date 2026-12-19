@@ -224,12 +224,12 @@ export const en = {
     note: "Chapter previews and release news. No spam, only secrets.",
   },
   avn: {
-    title: "Free 3D Adult Visual Novel (18+) — Harem Romance, Play in Browser | Sweet Sin of Tuscany",
-    desc: "Free 18+ 3D adult visual novel with real choices and a harem of love interests. Play in your browser, on Android, Windows, Mac or Linux. Episode 1 is free.",
+    title: "Sweet Sin of Tuscany — Free 3D Adult Visual Novel (18+)",
+    desc: "Play Sweet Sin of Tuscany Episode 1 free in your browser or download. A 3D adult visual novel with romance choices, childhood loves and Tuscan family secrets.",
     eyebrow: "Adult Visual Novel · 18+",
-    h1Sub: "— A Free Adult Visual Novel with Choices",
+    h1Sub: "— Free 3D Adult Visual Novel (18+)",
     intro:
-      "Play Episode 1 free in your browser, on Android, Windows, macOS or Linux. Sweet Sin of Tuscany is an ongoing 3D 18+ harem romance visual novel about forbidden love, family secrets and choices that shape your relationships. Follow development and previews of Episode 2.",
+      "Return to Tuscany as Luca, a former soldier reunited with his childhood loves after five years of exile. Uncover a family secret and choose how your relationships unfold in this 3D adult romance visual novel. Episode 1 is free to play in your browser or download for Android, Windows, macOS and Linux.",
     why: "Why you'll love it",
     reasons: [
       { t: "Forbidden love & family secrets", d: "One week in a Tuscan villa, an unexpected visitor, and a family web of lies that slowly unravels." },
@@ -249,7 +249,7 @@ export const en = {
     meetAll: "Meet everyone on the <games>Games page</games>.",
     quick: "Quick answers",
     qa: [
-      { q: "Is it free?", a: "Yes, Episode 1 is free to download on itch.io." },
+      { q: "Is it free?", a: "Yes. Play Episode 1 free in your browser on itch.io, or download it for Android, Windows, macOS or Linux. Paid support is optional." },
       { q: "Which platforms?", a: "Browser (no download), Android, Windows, macOS and Linux." },
       { q: "Is it for adults?", a: "Yes, the game is 18+ only." },
     ],

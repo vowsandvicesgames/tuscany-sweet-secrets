@@ -62,14 +62,14 @@ export function AvnPage() {
       <SiteHeader />
 
       <section className="relative pt-[125px] sm:pt-[117px] pb-16 text-center">
-        <img src={cover.url} alt={t.home.heroAlt} loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full h-auto opacity-95" />
-        <div className="relative max-w-3xl mx-auto px-6 mt-10">
+        <img src={cover.url} alt={t.home.heroAlt} loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full max-w-5xl mx-auto h-auto opacity-95" />
+        <div className="relative max-w-3xl mx-auto px-6 mt-8">
           <p className="font-display tracking-[0.4em] uppercase text-xs text-rose-glow/80 mb-4">{a.eyebrow}</p>
-          <h1 className="font-display text-4xl sm:text-6xl text-rose-glow glow-text text-balance">
+          <h1 className="font-display text-3xl sm:text-5xl text-rose-glow glow-text text-balance">
             Sweet Sin of Tuscany <span className="font-serif-italic text-crimson">{a.h1Sub}</span>
           </h1>
+          <div className="mt-6"><PlayButton label={t.common.playFreeBrowser} /></div>
           <p className="mt-6 font-serif text-lg sm:text-xl text-foreground/80 text-balance">{a.intro}</p>
-          <div className="mt-8"><PlayButton label={t.common.playFreeBrowser} /></div>
         </div>
 
       <section className="relative z-10 px-6 mt-12 max-w-3xl mx-auto">
