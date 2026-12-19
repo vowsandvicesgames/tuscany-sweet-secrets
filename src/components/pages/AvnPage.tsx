@@ -62,7 +62,7 @@ export function AvnPage() {
       <SiteHeader />
 
       <section className="relative pt-[125px] sm:pt-[117px] pb-16 text-center">
-        <img src={cover.url} alt="Sweet Sin of Tuscany — Luca & the cast in Tuscany" loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full max-w-5xl mx-auto h-auto rounded-[6px] opacity-95" />
+        <img src={cover.url} alt="Sweet Sin of Tuscany — Luca & the cast in Tuscany" loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} className="w-full max-w-5xl mx-auto h-auto rounded-[6px] border-2 border-crimson shadow-[0_0_18px_var(--crimson)] opacity-95" />
         <div className="relative max-w-3xl mx-auto px-6 mt-8">
           <p className="font-display tracking-[0.4em] uppercase text-xs text-rose-glow/80 mb-4">{a.eyebrow}</p>
           <h1 className="font-display text-3xl sm:text-5xl text-rose-glow glow-text text-balance">
