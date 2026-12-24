@@ -46,8 +46,8 @@ export const en = {
     note: "By entering, you confirm you are of legal age to view adult content in your jurisdiction.",
   },
   home: {
-    title: "Sweet Sin of Tuscany — Free 3D Adult Visual Novel, Play in Browser | Vows & Vices",
-    desc: "Play Sweet Sin of Tuscany free in your browser, on Android or PC. A 3D adult harem romance visual novel by Vows & Vices: Sofia, Emily, Gloria, Mia, Bianca and Paola. For fans of Eternum and Treasure of Nadia.",
+    title: "Free 3D Adult Visual Novel, Play in Browser - Sweet Sin of Tuscany",
+    desc: "Play Episode 1 free in your browser, on Android or PC. Return to Tuscany as Luca in a 3D romance visual novel where your choices shape relationships.",
     heroAlt: "Sweet Sin of Tuscany, cast under a Tuscan moon",
     presents: "Vows & Vices Studio Proudly Presents",
     tagline: "A story of long lost, forbidden love and the consequences of years of forced separation.",
