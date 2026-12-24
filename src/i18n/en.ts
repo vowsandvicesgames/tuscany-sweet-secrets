@@ -139,8 +139,8 @@ export const en = {
     love: "Love the story? Support us to keep it growing.",
   },
   faq: {
-    title: "Sweet Sin of Tuscany FAQ — Free 18+ Visual Novel, Platforms & Episodes",
-    desc: "Everything about Sweet Sin of Tuscany: is it free, which platforms it runs on, what the 18+ visual novel contains, how episodes are released, and how to support development.",
+    title: "Sweet Sin of Tuscany FAQ: Is It Free, Platforms & Episodes",
+    desc: "Is Sweet Sin of Tuscany free? Play Episode 1 free in your browser, on Android or PC. Answers about platforms, 18+ content, episode releases and support.",
     h1: "About the Game & FAQ",
     intro:
       "Everything you want to know about Sweet Sin of Tuscany — what it is, where to play it, and how to be part of its story.",
