@@ -115,8 +115,8 @@ export const ptBr: Dict = {
     supportPatreon: "Apoie no Patreon",
   },
   world: {
-    title: "Sweet Sin of Tuscany: Jogo e Personagens | Vows & Vices Studio",
-    desc: "Sweet Sin of Tuscany, da Vows & Vices: história e heroínas Sofia, Emily, Gloria, Mia, Bianca e Paola. Para fãs de jogos como Eternum.",
+    title: "Conheça os personagens de Sweet Sin of Tuscany",
+    desc: "Conheça Luca, Sofia, Emily, Gloria, Mia, Bianca e Paola. Leia suas histórias, veja capturas de tela e jogue o Episódio 1 de graça.",
     h1: "Jogos e Personagens",
     intro:
       "Descubra os jogos do Vows & Vices Studio. Sweet Sin of Tuscany, nossa primeira visual novel 18+ sobre amor proibido e segredos de família.",
