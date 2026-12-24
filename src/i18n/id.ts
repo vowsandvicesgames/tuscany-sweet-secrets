@@ -141,8 +141,8 @@ export const id: Dict = {
     love: "Suka ceritanya? Dukung kami agar terus berkembang.",
   },
   faq: {
-    title: "FAQ Sweet Sin of Tuscany: Apakah Gratis, Platform & Episode",
-    desc: "Apakah Sweet Sin of Tuscany gratis? Mainkan Episode 1 gratis di browser, Android, atau PC. Jawaban tentang platform, konten 18+, rilis episode, dan dukungan.",
+    title: "Novel Visual Dewasa Gratis untuk PC, Mac, Android, dan Browser - FAQ",
+    desc: "Semua tentang AVN Sweet Sin of Tuscany: apakah gratis, berjalan di platform apa saja, apa isi novel visual 18+ ini, bagaimana episode dirilis, dan cara mendukung pengembangannya.",
     h1: "Tentang Game & FAQ",
     intro:
       "Semua yang ingin kamu ketahui tentang Sweet Sin of Tuscany — apa itu, di mana memainkannya, dan bagaimana menjadi bagian dari ceritanya.",

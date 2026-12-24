@@ -141,8 +141,8 @@ export const tr: Dict = {
     love: "Hikâyeyi sevdin mi? Büyümeye devam etmesi için bize destek ol.",
   },
   faq: {
-    title: "Sweet Sin of Tuscany SSS: Ücretsiz mi, Platformlar ve Bölümler",
-    desc: "Sweet Sin of Tuscany ücretsiz mi? 1. Bölümü tarayıcında, Android'de veya PC'de ücretsiz oyna. Platformlar, 18+ içerik, bölüm çıkışları ve destek hakkında yanıtlar.",
+    title: "PC, Mac, Android ve Tarayıcı için Ücretsiz Yetişkin Görsel Roman - SSS",
+    desc: "AVN Sweet Sin of Tuscany hakkında her şey: ücretsiz mi, hangi platformlarda çalışıyor, 18+ görsel roman neler içeriyor, bölümler nasıl yayınlanıyor ve geliştirmeye nasıl destek olunur.",
     h1: "Oyun Hakkında ve SSS",
     intro:
       "Sweet Sin of Tuscany hakkında bilmek istediğin her şey: ne olduğu, nerede oynanacağı ve hikâyesinin bir parçası nasıl olunacağı.",

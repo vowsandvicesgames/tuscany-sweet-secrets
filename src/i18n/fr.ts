@@ -141,8 +141,8 @@ export const fr: Dict = {
     love: "Tu aimes l'histoire ? Soutiens-nous pour qu'elle continue de grandir.",
   },
   faq: {
-    title: "FAQ Sweet Sin of Tuscany : gratuit ? Plateformes et épisodes",
-    desc: "Sweet Sin of Tuscany est-il gratuit ? Jouez à l'épisode 1 gratuitement sur navigateur, Android ou PC. Plateformes, contenu 18+, sorties et soutien.",
+    title: "Visual novel pour adultes gratuit sur PC, Mac, Android et navigateur - FAQ",
+    desc: "Tout sur l'AVN Sweet Sin of Tuscany : est-il gratuit, sur quelles plateformes il fonctionne, ce que contient le visual novel 18+, comment sortent les épisodes et comment soutenir le développement.",
     h1: "À propos du jeu et FAQ",
     intro:
       "Tout ce que tu veux savoir sur Sweet Sin of Tuscany — ce que c'est, où y jouer et comment faire partie de son histoire.",
