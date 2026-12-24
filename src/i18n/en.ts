@@ -224,8 +224,8 @@ export const en = {
     note: "Chapter previews and release news. No spam, only secrets.",
   },
   avn: {
-    title: "Sweet Sin of Tuscany — Free 3D Adult Visual Novel (18+)",
-    desc: "Play Sweet Sin of Tuscany Episode 1 free in your browser or download. A 3D adult visual novel with romance choices, childhood loves and Tuscan family secrets.",
+    title: "Free 3D Adult Visual Novel (18+) — Harem Romance, Play in Browser | Sweet Sin of Tuscany",
+    desc: "Free 18+ 3D adult visual novel with real choices and a harem of love interests. Play in your browser, on Android, Windows, Mac or Linux. Episode 1 is free.",
     eyebrow: "Adult Visual Novel · 18+",
     h1Sub: "— Free 3D Adult Visual Novel (18+)",
     intro:
