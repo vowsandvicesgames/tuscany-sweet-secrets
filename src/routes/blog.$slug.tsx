@@ -90,11 +90,6 @@ function PostPage() {
           <h1 className="font-display text-4xl sm:text-5xl text-rose-glow mt-6 glow-text text-balance">
             {post.title}
           </h1>
-          {post.excerpt && (
-            <p className="mt-6 font-serif-italic text-rose-glow/85 text-lg sm:text-xl text-balance">
-              {post.excerpt}
-            </p>
-          )}
         </header>
 
         {post.cover_image_url && (

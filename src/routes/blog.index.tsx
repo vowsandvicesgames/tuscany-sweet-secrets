@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { listPublishedPosts } from "@/lib/blog.functions";
+import { formatBlogExcerpt } from "@/lib/blog-excerpt";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 
 const URL = "https://vowsandvicesstudio.com/blog";
@@ -72,7 +73,7 @@ function BlogIndex() {
                 {p.title}
               </h2>
               {p.excerpt && (
-                <p className="mt-3 text-foreground/75 text-sm leading-relaxed">{p.excerpt}</p>
+                <p className="mt-3 text-foreground/75 text-sm leading-relaxed">{formatBlogExcerpt(p.excerpt)}</p>
               )}
             </Link>
           ))}
