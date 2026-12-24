@@ -7,18 +7,14 @@ import { trackItchClick, trackPatreonClick, trackDiscordClick } from "@/lib/anal
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 import { LocLink, SITE_URL, alternateLinks, getDict, localizedPath, rich, useT, type Locale } from "@/i18n";
 
-const EN_OG_TITLE = "Sweet Sin of Tuscany FAQ — Free 18+ Visual Novel";
-const EN_OG_DESC =
-  "Is Sweet Sin of Tuscany free? Which platforms does it run on? What does it contain? Answers to the most common questions about our 18+ visual novel.";
-
 export function faqHead(locale: Locale) {
   const t = getDict(locale).faq;
   return {
     meta: [
       { title: t.title },
       { name: "description", content: t.desc },
-      { property: "og:title", content: locale === "en" ? EN_OG_TITLE : t.title },
-      { property: "og:description", content: locale === "en" ? EN_OG_DESC : t.desc },
+      { property: "og:title", content: t.title },
+      { property: "og:description", content: t.desc },
       { property: "og:url", content: `${SITE_URL}${localizedPath("/faq", locale)}` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: `${SITE_URL}${socialCover.url}` },
