@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createClient } from '@supabase/supabase-js'
+import { patreonPostUrl } from '@/lib/patreon-post-links'
 
 const PATREON_API = 'https://www.patreon.com/api/oauth2/v2'
 
@@ -162,7 +163,7 @@ export const Route = createFileRoute('/api/public/patreon-sync')({
           for (const p of publicPosts) {
             if (seen.has(p.id)) continue
             const title = (p.attributes.title ?? '').trim()
-            const patreonUrl = p.attributes.url ?? 'https://www.patreon.com/VowsandVicesStudio'
+            const patreonUrl = patreonPostUrl(p.attributes.url, p.id)
             const rawContent = p.attributes.content ?? ''
             const plain = stripHtml(rawContent)
             const excerpt = plain ? plain.slice(0, 300) : null

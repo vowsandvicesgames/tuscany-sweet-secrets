@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublishedPost } from "@/lib/blog.functions";
+import { fixPatreonUpdateLink } from "@/lib/patreon-post-links";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
 
 const BASE = "https://vowsandvicesstudio.com";
@@ -104,7 +105,7 @@ function PostPage() {
 
         <section
           className="max-w-3xl mx-auto mt-12 prose prose-invert prose-2xl font-serif leading-relaxed text-foreground/85 prose-headings:font-display prose-headings:text-rose-glow prose-a:text-crimson prose-strong:text-rose-glow prose-img:rounded-sm prose-img:border prose-img:border-crimson/30"
-          dangerouslySetInnerHTML={{ __html: post.body ?? "" }}
+          dangerouslySetInnerHTML={{ __html: fixPatreonUpdateLink(post.body ?? "") }}
         />
 
 
