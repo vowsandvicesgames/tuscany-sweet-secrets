@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SITE_URL, alternateLinks, getDict, localizedPath, rich, useT, type Locale } from "@/i18n";
 import { toast } from "sonner";
 import { z } from "zod";
+import { TrailerEmbed } from "@/components/TrailerEmbed";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -87,6 +88,8 @@ export function Episode2Page() {
             {e.storyP}
           </p>
         </section>
+
+        <TrailerEmbed className="pb-12" />
 
         <section className="px-6 py-12 max-w-6xl mx-auto" aria-labelledby="awaits-title">
           <h2 id="awaits-title" className="ornament-divider mb-10 font-display text-lg sm:text-xl tracking-normal">{e.awaitsTitle}</h2>

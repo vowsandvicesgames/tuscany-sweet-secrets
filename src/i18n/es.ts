@@ -60,6 +60,8 @@ export const es: Dict = {
     patreonAlt: "Apóyanos en Patreon — acceso anticipado, escenas extra, fondos de pantalla, avances",
     joinReddit: "Únete a Reddit",
     devLogs: "Diarios de Desarrollo",
+    trailer: "Mira el Tráiler",
+    playTrailer: "Reproducir el tráiler",
     visitBlog: "Visita el Blog",
     theStory: "La Historia",
     storyHeading: "Una botella de vino. Una noche de verano. <b>Cinco años de exilio.</b>",

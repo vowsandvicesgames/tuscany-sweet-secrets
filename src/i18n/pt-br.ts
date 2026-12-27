@@ -60,6 +60,8 @@ export const ptBr: Dict = {
     patreonAlt: "Apoie-nos no Patreon — acesso antecipado, cenas extras, wallpapers, prévias",
     joinReddit: "Entre no Reddit",
     devLogs: "Diários de Desenvolvimento",
+    trailer: "Assista ao Trailer",
+    playTrailer: "Reproduzir o trailer",
     visitBlog: "Visite o Blog",
     theStory: "A História",
     storyHeading: "Uma garrafa de vinho. Uma noite de verão. <b>Cinco anos de exílio.</b>",

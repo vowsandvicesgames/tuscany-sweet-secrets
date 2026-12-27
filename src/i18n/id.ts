@@ -60,6 +60,8 @@ export const id: Dict = {
     patreonAlt: "Dukung kami di Patreon — akses awal, adegan ekstra, wallpaper, pratinjau",
     joinReddit: "Gabung Reddit",
     devLogs: "Catatan Pengembangan",
+    trailer: "Tonton Trailer",
+    playTrailer: "Putar trailer",
     visitBlog: "Kunjungi Blog",
     theStory: "Cerita",
     storyHeading: "Sebotol anggur. Satu malam musim panas. <b>Lima tahun pengasingan.</b>",

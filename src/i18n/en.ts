@@ -58,6 +58,8 @@ export const en = {
     patreonAlt: "Support us on Patreon — early access, extra scenes, wallpapers, previews",
     joinReddit: "Join Reddit",
     devLogs: "Dev Logs",
+    trailer: "Watch the Trailer",
+    playTrailer: "Play the trailer",
     visitBlog: "Visit the Blog",
     theStory: "The Story",
     storyHeading: "One bottle of wine. One summer night. <b>Five years of exile.</b>",

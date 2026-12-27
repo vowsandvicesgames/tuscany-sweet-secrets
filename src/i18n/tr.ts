@@ -60,6 +60,8 @@ export const tr: Dict = {
     patreonAlt: "Bize Patreon'da destek ol — erken erişim, ekstra sahneler, duvar kâğıtları, ön izlemeler",
     joinReddit: "Reddit'e Katıl",
     devLogs: "Geliştirici Günlükleri",
+    trailer: "Fragmanı İzle",
+    playTrailer: "Fragmanı oynat",
     visitBlog: "Bloga Git",
     theStory: "Hikâye",
     storyHeading: "Bir şişe şarap. Bir yaz gecesi. <b>Beş yıllık sürgün.</b>",

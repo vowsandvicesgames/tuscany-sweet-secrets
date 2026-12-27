@@ -1,6 +1,7 @@
 import { Await, Link } from "@tanstack/react-router";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { TrailerEmbed } from "@/components/TrailerEmbed";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Embers } from "@/components/Embers";
@@ -332,6 +333,9 @@ export function HomePage({ postsPromise }: { postsPromise: Promise<{ posts: Blog
           </a>
         </div>
       </section>
+
+      {/* TRAILER */}
+      <TrailerEmbed className="pt-10" />
 
       {/* DEV LOGS: streamed after the hero so this public read cannot delay first paint. */}
       <Suspense fallback={<DevLogsFallback title={h.devLogs} />}>
