@@ -2,6 +2,7 @@ import { Await, Link } from "@tanstack/react-router";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { TrailerEmbed } from "@/components/TrailerEmbed";
+import { BlogCardImage } from "@/components/BlogCardImage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Embers } from "@/components/Embers";
@@ -354,15 +355,11 @@ export function HomePage({ postsPromise }: { postsPromise: Promise<{ posts: Blog
                       className="group relative overflow-hidden rounded-sm border border-crimson/30 bg-card hover:border-crimson transition-all duration-500"
                     >
                       <div className="aspect-[4/3] overflow-hidden">
-                        <img
-                          src={log.thumbnail_url ?? log.cover_image_url ?? ""}
-                          alt={log.title}
-                          loading="lazy"
-                          fetchPriority="low"
-                          decoding="async"
-                          width={820}
-                          height={461}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        <BlogCardImage
+                          title={log.title}
+                          thumbnail={log.thumbnail_url}
+                          cover={log.cover_image_url}
+                          className="w-full h-full group-hover:scale-105 transition-transform duration-700"
                         />
                       </div>
                       <div className="p-4 text-center">

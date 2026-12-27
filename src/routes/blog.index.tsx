@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BlogCardImage } from "@/components/BlogCardImage";
 import { listPublishedPosts } from "@/lib/blog.functions";
 import { formatBlogExcerpt } from "@/lib/blog-excerpt";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
@@ -53,17 +54,12 @@ function BlogIndex() {
               params={{ slug: p.slug }}
               className="group rounded-sm border border-crimson/30 bg-card/60 p-6 hover:border-crimson/60 transition-colors backdrop-blur"
             >
-              {p.cover_image_url && (
-                <img
-                  src={p.thumbnail_url ?? p.cover_image_url}
-                  alt={p.title}
-                  loading="lazy"
-                  decoding="async"
-                  width={800}
-                  height={450}
-                  className="w-full h-40 object-cover rounded-sm mb-4 opacity-90 group-hover:opacity-100 transition-opacity"
-                />
-              )}
+              <BlogCardImage
+                title={p.title}
+                thumbnail={p.thumbnail_url}
+                cover={p.cover_image_url}
+                className="w-full h-40 rounded-sm mb-4 opacity-90 group-hover:opacity-100 transition-opacity"
+              />
               <p className="text-xs uppercase tracking-[0.3em] text-crimson mb-2">
                 {p.published_at
                   ? new Date(p.published_at).toISOString().slice(0, 10).split("-").reverse().join("/")
