@@ -11,7 +11,7 @@ export const tr: Dict = {
     playFree: "Ücretsiz Oyna",
     openMenu: "Menüyü aç",
     closeMenu: "Menüyü kapat",
-    ep2Bar: "2. Bölüm — Aralık'ta geliyor · Ön izlemeye göz at →",
+    ep2Bar: "2. Bölüm — Çok yakında · Ön izlemeye göz at →",
     language: "Dil",
   },
   footer: {
@@ -189,10 +189,10 @@ export const tr: Dict = {
     outro: "Hâlâ merak mı ediyorsun? Bize Discord'da sor — bizzat yanıtlıyoruz.",
   },
   ep2: {
-    title: "Sweet Sin of Tuscany 2. Bölüm — Çıkış: Aralık 2026",
-    desc: "Sweet Sin of Tuscany'nin 2. Bölümü Aralık'ta geliyor. 11 yeni sahne, 1.000'den fazla yeni görsel ve 8 animasyon. Gelişmeleri takip et ve ilk sen öğren.",
+    title: "Sweet Sin of Tuscany 2. Bölüm — Çok yakında",
+    desc: "Sweet Sin of Tuscany'nin 2. Bölümü çok yakında geliyor. 11 yeni sahne, 1.000'den fazla yeni görsel ve 8 animasyon. Gelişmeleri takip et ve ilk sen öğren.",
     heroAlt: "2. Bölüm gladyatör ön izlemesi — Sweet Sin of Tuscany",
-    coming: "Aralık'ta geliyor",
+    coming: "Çok yakında",
     h1: "<b>İkinci</b> Bölüm",
     storyP:
       "2. Bölüm, 1. Bölüm'ün bıraktığı yerden devam ediyor. Villanın sakin günleri geride kaldı ve çatısı altındaki her kadının sana yakın durmak için kendi nedenleri var. İncinmiş bir gururla biten bir dersten, kimsenin unutamayacağı bir kasaba gününe ve Karnaval'ın ilk hazırlıklarına kadar, her seçim seni ailenin ağının daha derinine çekiyor.",

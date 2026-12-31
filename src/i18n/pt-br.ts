@@ -11,7 +11,7 @@ export const ptBr: Dict = {
     playFree: "Jogar Grátis",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
-    ep2Bar: "Episódio 2 — Chega em dezembro · Veja a prévia →",
+    ep2Bar: "Episódio 2 — Em breve · Veja a prévia →",
     language: "Idioma",
   },
   footer: {
@@ -189,10 +189,10 @@ export const ptBr: Dict = {
     outro: "Ainda curioso? Pergunte no Discord — respondemos pessoalmente.",
   },
   ep2: {
-    title: "Sweet Sin of Tuscany Episódio 2 — Lançamento em Dezembro de 2026",
-    desc: "O Episódio 2 de Sweet Sin of Tuscany chega em dezembro. 11 novas cenas, mais de 1.000 novos renders e 8 animações. Acompanhe o progresso e seja o primeiro a saber.",
+    title: "Sweet Sin of Tuscany Episódio 2 — Em breve",
+    desc: "O Episódio 2 de Sweet Sin of Tuscany chega em breve. 11 novas cenas, mais de 1.000 novos renders e 8 animações. Acompanhe o progresso e seja o primeiro a saber.",
     heroAlt: "Prévia de gladiador do Episódio 2 — Sweet Sin of Tuscany",
-    coming: "Chega em dezembro",
+    coming: "Em breve",
     h1: "Episódio <b>Dois</b>",
     storyP:
       "O Episódio 2 começa exatamente onde o Episódio 1 terminou. Os dias tranquilos da villa ficaram para trás, e cada mulher sob aquele teto tem seus próprios motivos para ficar perto de você. De uma aula que termina com o orgulho ferido, a um dia na cidade que ninguém vai esquecer, até os primeiros preparativos para o Carnaval, cada escolha puxa você mais fundo para a teia da família.",

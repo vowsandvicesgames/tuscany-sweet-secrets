@@ -11,7 +11,7 @@ export const id: Dict = {
     playFree: "Main Gratis",
     openMenu: "Buka menu",
     closeMenu: "Tutup menu",
-    ep2Bar: "Episode 2 — Hadir Desember · Lihat pratinjau →",
+    ep2Bar: "Episode 2 — Segera hadir · Lihat pratinjau →",
     language: "Bahasa",
   },
   footer: {
@@ -189,10 +189,10 @@ export const id: Dict = {
     outro: "Masih penasaran? Tanya kami di Discord — kami menjawab langsung.",
   },
   ep2: {
-    title: "Sweet Sin of Tuscany Episode 2 — Rilis Desember 2026",
-    desc: "Episode 2 Sweet Sin of Tuscany hadir bulan Desember. 11 adegan baru, lebih dari 1.000 render baru, dan 8 animasi. Ikuti perkembangannya dan jadilah yang pertama tahu.",
+    title: "Sweet Sin of Tuscany Episode 2 — Segera hadir",
+    desc: "Episode 2 Sweet Sin of Tuscany segera hadir. 11 adegan baru, lebih dari 1.000 render baru, dan 8 animasi. Ikuti perkembangannya dan jadilah yang pertama tahu.",
     heroAlt: "Pratinjau gladiator Episode 2 — Sweet Sin of Tuscany",
-    coming: "Hadir bulan Desember",
+    coming: "Segera hadir",
     h1: "Episode <b>Dua</b>",
     storyP:
       "Episode 2 melanjutkan tepat dari akhir Episode 1. Hari-hari tenang di vila telah berlalu, dan setiap wanita di bawah atapnya punya alasan sendiri untuk tetap dekat denganmu. Dari pelajaran yang berakhir dengan harga diri yang terluka, hari di kota yang tak akan dilupakan siapa pun, hingga persiapan pertama untuk Karnaval, setiap pilihan menarikmu lebih dalam ke jaring keluarga.",

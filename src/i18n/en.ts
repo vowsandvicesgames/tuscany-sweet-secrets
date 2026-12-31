@@ -9,7 +9,7 @@ export const en = {
     playFree: "Play Free",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    ep2Bar: "Episode 2 — Coming in December · See the preview →",
+    ep2Bar: "Episode 2 — Coming soon · See the preview →",
     language: "Language",
   },
   footer: {
@@ -187,10 +187,10 @@ export const en = {
     outro: "Still curious? Ask us on Discord — we answer personally.",
   },
   ep2: {
-    title: "Sweet Sin of Tuscany Episode 2 — Release December 2026",
-    desc: "Episode 2 of Sweet Sin of Tuscany is coming in December. 11 new scenes, 1,000+ new renders and 8 animations. Follow the progress and be the first to know.",
+    title: "Sweet Sin of Tuscany Episode 2 — Coming soon",
+    desc: "Episode 2 of Sweet Sin of Tuscany is coming soon. 11 new scenes, 1,000+ new renders and 8 animations. Follow the progress and be the first to know.",
     heroAlt: "Episode 2 gladiator preview — Sweet Sin of Tuscany",
-    coming: "Coming in December",
+    coming: "Coming soon",
     h1: "Episode <b>Two</b>",
     storyP:
       "Episode 2 picks up right where Episode 1 left off. The villa's quiet days are gone, and every woman under its roof has her own reasons to stay close to you. From a lesson that ends with bruised pride, to a day in town that nobody will forget, to the first preparations for the Carnival, each choice pulls you deeper into the family's web.",
