@@ -7,8 +7,8 @@ import vvLogo from "@/assets/vows-vices-logo.webp";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
 import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
 import socialCover from "@/assets/tuscany-social-cover.jpg.asset.json";
-import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
-import { trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick } from "@/lib/analytics";
+import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL, KOFI_URL } from "@/lib/links";
+import { trackPatreonClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick, trackKofiClick } from "@/lib/analytics";
 import { SITE_URL, alternateLinks, getDict, localizedPath, rich, useT, type Locale } from "@/i18n";
 
 export function studioHead(locale: Locale) {
@@ -158,6 +158,22 @@ export function StudioPage() {
           />
         </a>
       </section>
+
+      {/* KO-FI CTA */}
+      <div className="relative z-10 flex justify-center px-6 mt-4 mb-4">
+        <a
+          href={KOFI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackKofiClick(window.location.pathname)}
+          className="inline-flex items-center justify-center gap-2.5 px-6 py-3 font-display tracking-[0.2em] uppercase text-xs sm:text-sm text-primary-foreground bg-kofi hover:bg-kofi-hover rounded-sm shadow-[0_0_24px_oklch(0.52_0.20_18/0.35)] transition-all"
+        >
+          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z" />
+          </svg>
+          Support me on Ko-fi
+        </a>
+      </div>
 
       {/* DISCORD CTA */}
       <section className="relative px-6 mt-2 mb-2">

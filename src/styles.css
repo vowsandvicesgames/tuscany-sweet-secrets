@@ -42,6 +42,8 @@
   --color-x: var(--x);
   --color-x-hover: var(--x-hover);
   --color-x-fg: var(--x-fg);
+  --color-kofi: var(--kofi);
+  --color-kofi-hover: var(--kofi-hover);
 
 
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
@@ -72,6 +74,8 @@
   --x: #000000;
   --x-hover: #1a1a1a;
   --x-fg: #ffffff;
+  --kofi: #DC143C;
+  --kofi-hover: #B81132;
 
 
 

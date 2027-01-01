@@ -58,3 +58,11 @@ export function trackSubscribeStarClick(location: string) {
   });
 }
 
+export function trackKofiClick(location: string) {
+  trackClick("kofi_click", {
+    event_category: "engagement",
+    event_label: "Ko-fi",
+    page_location: location,
+  });
+}
+
