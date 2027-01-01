@@ -1,4 +1,5 @@
 import vvLogo from "@/assets/vows-vices-logo.webp";
+import { KofiButton } from "@/components/KofiButton";
 import { PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL, VNDB_URL } from "@/lib/links";
 import { LocLink, useT } from "@/i18n";
 import { trackRedditClick, trackPatreonClick, trackDiscordClick, trackTwitterClick } from "@/lib/analytics";
@@ -29,6 +30,7 @@ export function SiteFooter() {
           <a href={VNDB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-rose-glow transition-colors">VNDB ↗</a>
         </nav>
         <div className="mt-4 flex flex-wrap items-start gap-3 self-start">
+          <KofiButton compact />
           <a
             href={DISCORD_URL}
             target="_blank"

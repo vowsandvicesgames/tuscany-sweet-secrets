@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HTML_LANG, LocLink, SITE_URL, alternateLinks, getDict, localizedPath, rich, useT, type Locale } from "@/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { KofiButton } from "@/components/KofiButton";
 import { ITCH_URL, PATREON_URL, DISCORD_URL, REDDIT_URL, TWITTER_URL } from "@/lib/links";
 import { trackPatreonClick, trackItchClick, trackDiscordClick, trackRedditClick, trackTwitterClick, trackSubscribeStarClick } from "@/lib/analytics";
 import sweetSinLogo from "@/assets/sweet-sin-logo.png";
@@ -292,6 +293,7 @@ export function GamesPage({ stories }: { stories?: Record<string, string> }) {
       {/* DISCORD CTA */}
       <section className="relative px-6 mt-2 mb-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
+          <KofiButton />
           <a
             href={DISCORD_URL}
             target="_blank"

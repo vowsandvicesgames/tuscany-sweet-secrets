@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { KofiButton } from "@/components/KofiButton";
 import villa from "@/assets/villa-interior.jpg";
 import patreonBanner from "@/assets/patreon-support-banner.png.asset.json";
 import subscribeStarBanner from "@/assets/subscribestar-support.png.asset.json";
@@ -139,6 +140,7 @@ export function StoryPage() {
       {/* DISCORD CTA */}
       <section className="relative px-6 mt-2 mb-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
+          <KofiButton />
           <a
             href={DISCORD_URL}
             target="_blank"
