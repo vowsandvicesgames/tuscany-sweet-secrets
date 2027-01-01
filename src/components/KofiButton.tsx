@@ -7,7 +7,12 @@ export function KofiButton({ compact = false }: { compact?: boolean }) {
       href={KOFI_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackKofiClick(window.location.pathname)}
+      onClick={() => {
+        trackKofiClick(window.location.pathname);
+        window.__lovableEvents?.track?.("project.kofi_click", {
+          placement: compact ? "footer" : "page",
+        });
+      }}
       className={`inline-flex items-center justify-center gap-2 font-display tracking-[0.2em] uppercase text-primary-foreground bg-kofi hover:bg-kofi-hover rounded-sm transition-colors ${
         compact ? "px-5 py-2.5 text-xs" : "px-6 py-3 text-xs sm:text-sm"
       }`}

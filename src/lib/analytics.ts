@@ -1,6 +1,9 @@
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    __lovableEvents?: {
+      track?: (event: string, properties?: Record<string, unknown>) => string | null;
+    };
   }
 }
 
